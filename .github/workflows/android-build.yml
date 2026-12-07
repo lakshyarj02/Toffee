@@ -1,57 +1,67 @@
-   name: Build Toffee APK
+name: Build Toffee APK
 
-   on:
-     push:
-       branches: [ main, master ]
-       tags: [ 'v*' ]
-     workflow_dispatch:
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
 
-   permissions:
-     contents: write
+permissions:
+  contents: write
 
-   jobs:
-     build:
-       runs-on: ubuntu-latest
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-       steps:
-         - uses: actions/checkout@v4
+    steps:
+      - uses: actions/checkout@v4
 
-         - name: Unzip project if Toffee.zip exists
-           run: |
-             if [ -f Toffee.zip ]; then
-               unzip -o Toffee.zip
-             fi
+      - name: Unzip project if Toffee.zip exists
+        run: |
+          if [ -f Toffee.zip ]; then
+            unzip -o Toffee.zip
+          fi
 
-         - uses: actions/setup-java@v4
-           with:
-             distribution: temurin
-             java-version: 17
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
 
-         - name: Accept Android SDK licenses
-           run: |
-             if [ -d "$ANDROID_HOME/cmdline-tools/latest/bin" ]; then
-               yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
-             fi
+      - name: Accept Android SDK licenses
+        run: |
+          if [ -d "$ANDROID_HOME/cmdline-tools/latest/bin" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          fi
 
-         - uses: gradle/actions/setup-gradle@v4
-           with:
-             gradle-version: '8.9'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-         - name: Build Debug APK
-           run: gradle assembleDebug --no-daemon
+      - name: Decode Keystore and Build APK
+        env:
+          TOFFEE_KEYSTORE_BASE64: ${{ secrets.TOFFEE_KEYSTORE_BASE64 }}
+          TOFFEE_KEYSTORE_PASSWORD: ${{ secrets.TOFFEE_KEYSTORE_PASSWORD }}
+        run: |
+          mkdir -p dist
+          if [ -n "$TOFFEE_KEYSTORE_BASE64" ] && [ -n "$TOFFEE_KEYSTORE_PASSWORD" ]; then
+            echo "$TOFFEE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/toffee-release.jks"
+            export TOFFEE_KEYSTORE_PATH="$RUNNER_TEMP/toffee-release.jks"
+            gradle assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/*.apk dist/Toffee.apk
+          else
+            gradle assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/*.apk dist/Toffee.apk
+          fi
 
-         - name: Rename APK to Toffee.apk
-           run: mv app/build/outputs/apk/debug/*.apk app/build/outputs/apk/debug/Toffee.apk
+      - name: Upload Toffee APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Toffee-APK
+          path: dist/Toffee.apk
 
-         - name: Upload Toffee APK
-           uses: actions/upload-artifact@v4
-           with:
-             name: Toffee-APK
-             path: app/build/outputs/apk/debug/Toffee.apk
-
-         - name: Publish GitHub Release on version tag
-           if: startsWith(github.ref, 'refs/tags/v')
-           uses: softprops/action-gh-release@v2
-           with:
-             files: app/build/outputs/apk/debug/Toffee.apk
-             generate_release_notes: true
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Toffee.apk
+          generate_release_notes: true
