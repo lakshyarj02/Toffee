@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Toffee">
+  <defs>
+    <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3df"/>
+      <stop offset="1" stop-color="#e0a464"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#171014"/>
+  <rect x="4" y="4" width="120" height="120" rx="27" fill="none" stroke="#f7ecdc" stroke-opacity="0.10"/>
+  <g transform="translate(64 64) scale(0.92) translate(-54 -54)">
+    <path fill-rule="evenodd" fill="url(#fg)" d="M21.71,55.24 L19.79,58.29 L22.33,61.53 L34.82,62.54 L27.21,72.50 L27.92,76.56 L31.47,77.16 L39.03,68.33 L33.34,55.54 Z M76.53,30.84 L80.08,31.44 L80.79,35.50 L73.18,45.46 L85.67,46.47 L88.21,49.71 L86.29,52.76 L74.66,52.46 L68.97,39.67 Z M35.31,41.52 L57.23,31.76 L61.84,31.03 L66.19,32.70 L69.12,36.32 L77.25,54.59 L77.98,59.20 L76.31,63.54 L72.69,66.48 L50.77,76.24 L46.16,76.97 L41.81,75.30 L38.88,71.68 L30.75,53.41 L30.02,48.80 L31.69,44.46 L35.31,41.52 Z M50,43.5 L63.5,40.5 C64.8,40.2 66,41.2 66,42.5 L66,58.5 A4.8,4.8 0 1,1 62,53.8 L62,46.4 L52,48.6 L52,61.5 A4.8,4.8 0 1,1 48,56.8 L48,45.8 C48,44.7 48.8,43.8 50,43.5 Z"/>
+  </g>
+</svg>
