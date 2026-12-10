@@ -1072,11 +1072,11 @@ button {
   width: clamp(196px, 21vw, 248px);
   scroll-snap-align: center;
   margin: 0;
-  transition: opacity 0.5s ease, transform 0.5s var(--ease);
+  cursor: grab;
 }
 
-.shot:not(.is-active) {
-  opacity: 0.55;
+.carousel:active .shot {
+  cursor: grabbing;
 }
 
 .mini-phone {
@@ -1099,14 +1099,6 @@ button {
   flex-direction: column;
   gap: 1px;
   padding: 14px 6px 0;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.4s ease, transform 0.4s var(--ease);
-}
-
-.shot.is-active figcaption {
-  opacity: 1;
-  transform: none;
 }
 
 .shot figcaption b {
@@ -1147,27 +1139,6 @@ button {
 
 .car-arrow.prev { left: max(10px, calc(50% - 620px)); }
 .car-arrow.next { right: max(10px, calc(50% - 620px)); }
-
-.dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.dots button {
-  width: 7px;
-  height: 7px;
-  padding: 0;
-  border-radius: 99px;
-  background: rgba(248, 239, 225, 0.2);
-  transition: width 0.35s var(--ease), background 0.35s ease;
-}
-
-.dots button.active {
-  width: 24px;
-  background: var(--toffee);
-}
 
 /* ---------- install ---------- */
 

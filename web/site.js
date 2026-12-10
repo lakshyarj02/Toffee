@@ -120,67 +120,25 @@
     });
   }
 
-  /* ---------- screenshot carousel ---------- */
+  /* ---------- screenshot strip ---------- */
 
   var carousel = document.getElementById("carousel");
   var prev = document.getElementById("prev");
   var next = document.getElementById("next");
-  var dotsWrap = document.getElementById("dots");
 
-  if (carousel && prev && next && dotsWrap) {
-    var shots = Array.prototype.slice.call(carousel.querySelectorAll(".shot"));
-    var current = 0;
-
-    var dots = shots.map(function (_, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("role", "tab");
-      b.setAttribute("aria-label", "Screenshot " + (i + 1) + " of " + shots.length);
-      b.addEventListener("click", function () {
-        goTo(i);
-      });
-      dotsWrap.appendChild(b);
-      return b;
-    });
-
-    function centerOf(el) {
-      return el.offsetLeft + el.offsetWidth / 2;
+  if (carousel && prev && next) {
+    function step() {
+      return Math.max(260, carousel.clientWidth * 0.72);
     }
 
-    function goTo(i, smooth) {
-      i = Math.max(0, Math.min(shots.length - 1, i));
-      var left = centerOf(shots[i]) - carousel.clientWidth / 2;
-      carousel.scrollTo({
-        left: left,
-        behavior: smooth === false || reduce ? "auto" : "smooth"
-      });
+    function edge() {
+      return Math.max(0, carousel.scrollWidth - carousel.clientWidth);
     }
 
-    function setActive(i) {
-      current = i;
-      shots.forEach(function (s, idx) {
-        s.classList.toggle("is-active", idx === i);
-      });
-      dots.forEach(function (d, idx) {
-        d.classList.toggle("active", idx === i);
-        d.setAttribute("aria-selected", idx === i ? "true" : "false");
-      });
-      prev.disabled = i === 0;
-      next.disabled = i === shots.length - 1;
-    }
-
-    function nearest() {
-      var mid = carousel.scrollLeft + carousel.clientWidth / 2;
-      var best = 0;
-      var bestDist = Infinity;
-      shots.forEach(function (s, i) {
-        var d = Math.abs(centerOf(s) - mid);
-        if (d < bestDist) {
-          bestDist = d;
-          best = i;
-        }
-      });
-      return best;
+    function update() {
+      var x = carousel.scrollLeft;
+      prev.disabled = x <= 2;
+      next.disabled = x >= edge() - 2;
     }
 
     var cticking = false;
@@ -190,35 +148,38 @@
         if (cticking) return;
         cticking = true;
         requestAnimationFrame(function () {
-          var i = nearest();
-          if (i !== current) setActive(i);
+          update();
           cticking = false;
         });
       },
       { passive: true }
     );
 
+    function page(dir) {
+      carousel.scrollBy({
+        left: dir * step(),
+        behavior: reduce ? "auto" : "smooth"
+      });
+    }
+
     prev.addEventListener("click", function () {
-      goTo(current - 1);
+      page(-1);
     });
     next.addEventListener("click", function () {
-      goTo(current + 1);
+      page(1);
     });
 
     carousel.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") {
         e.preventDefault();
-        goTo(current - 1);
+        page(-1);
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
-        goTo(current + 1);
+        page(1);
       }
     });
 
-    window.addEventListener("resize", function () {
-      setActive(nearest());
-    });
-
-    setActive(nearest());
+    window.addEventListener("resize", update);
+    update();
   }
 })();
