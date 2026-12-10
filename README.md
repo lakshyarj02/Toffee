@@ -38,6 +38,8 @@ All your music, one warm little app. No ads, no trackers, no account needed.
 
 It is built with Kotlin and Jetpack Compose, so it is smooth, themeable and looks good on everything from a small phone to a tablet.
 
+<sub>Started life as a fork of <a href="https://github.com/realidkroo/mochy-music">Mochy Music</a> by realidkroo — thank you for the base.</sub>
+
 ---
 
 ## Why Toffee?
@@ -46,6 +48,23 @@ It is built with Kotlin and Jetpack Compose, so it is smooth, themeable and look
 - **It is quiet.** No ads, no analytics, no trackers, no selling your listening habits.
 - **It is flexible.** Stream from public catalogs, plug in your own Navidrome server, or just play the MP3s already on your phone.
 - **It is open.** GPL-3.0. Read the code, change it, build it, share it.
+
+---
+
+## A little look inside
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/screenshots/home.jpg" width="210" alt="Toffee home screen"><br/><sub><b>Home</b></sub></td>
+    <td align="center"><img src="assets/screenshots/player.jpg" width="210" alt="Toffee now playing screen"><br/><sub><b>Now Playing</b></sub></td>
+    <td align="center"><img src="assets/screenshots/artist.jpg" width="210" alt="Toffee artist page"><br/><sub><b>Artists</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/search.jpg" width="210" alt="Toffee search screen"><br/><sub><b>Search &amp; moods</b></sub></td>
+    <td align="center"><img src="assets/screenshots/profile.jpg" width="210" alt="Toffee profile screen"><br/><sub><b>Profile &amp; stats</b></sub></td>
+    <td align="center"></td>
+  </tr>
+</table>
 
 ---
 
