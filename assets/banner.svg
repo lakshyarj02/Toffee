@@ -1,35 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" role="img" aria-label="Toffee — a sleek music player for Android">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#151116"/>
-      <stop offset="0.5" stop-color="#211711"/>
-      <stop offset="1" stop-color="#100e12"/>
+      <stop offset="0" stop-color="#0e0c10"/>
+      <stop offset="0.42" stop-color="#1d140f"/>
+      <stop offset="0.72" stop-color="#171014"/>
+      <stop offset="1" stop-color="#0b090c"/>
     </linearGradient>
-    <radialGradient id="glowA" cx="0.28" cy="0.55" r="0.5">
-      <stop offset="0" stop-color="#d99a5b" stop-opacity="0.30"/>
-      <stop offset="0.6" stop-color="#d99a5b" stop-opacity="0.08"/>
-      <stop offset="1" stop-color="#d99a5b" stop-opacity="0"/>
+    <radialGradient id="glowA" cx="0.24" cy="0.52" r="0.46">
+      <stop offset="0" stop-color="#e0a464" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#c07a42" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#c07a42" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowB" cx="0.92" cy="0.05" r="0.6">
-      <stop offset="0" stop-color="#f3e6d4" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#f3e6d4" stop-opacity="0"/>
+    <radialGradient id="glowB" cx="0.86" cy="0.08" r="0.55">
+      <stop offset="0" stop-color="#f4e6d2" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#f4e6d2" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.42"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7c9a2" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#7a5636" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#e7c9a2" stop-opacity="0.18"/>
+    </linearGradient>
     <linearGradient id="art" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0c48c"/>
-      <stop offset="0.45" stop-color="#c07a42"/>
+      <stop offset="0" stop-color="#f6d3a1"/>
+      <stop offset="0.42" stop-color="#cf8a4d"/>
       <stop offset="1" stop-color="#3a2217"/>
     </linearGradient>
-    <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f7e7cf"/>
-      <stop offset="0.5" stop-color="#d99a5b"/>
+    <radialGradient id="disc" cx="0.38" cy="0.34" r="0.72">
+      <stop offset="0" stop-color="#fff3df"/>
+      <stop offset="0.45" stop-color="#e0a464"/>
       <stop offset="1" stop-color="#6b4025"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c151a"/>
+      <stop offset="1" stop-color="#120e12"/>
     </linearGradient>
-    <linearGradient id="pill" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#d99a5b" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#f3e6d4" stop-opacity="0.06"/>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="0.55" stop-color="#e0a464" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="goldText" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3df"/>
+      <stop offset="0.55" stop-color="#f0d6b4"/>
+      <stop offset="1" stop-color="#d9a066"/>
     </linearGradient>
     <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.4" fill="#f3e6d4" opacity="0.06"/>
+      <circle cx="2" cy="2" r="1.3" fill="#f4e6d2" opacity="0.055"/>
     </pattern>
   </defs>
 
@@ -38,52 +62,78 @@
   <rect width="1600" height="620" fill="url(#glowA)"/>
   <rect width="1600" height="620" fill="url(#glowB)"/>
 
-  <g stroke="#d99a5b" fill="none" stroke-linecap="round">
-    <path d="M-20 512 C 90 480 150 548 260 518 S 420 470 520 512 S 660 560 760 520 S 900 470 1000 512 S 1140 556 1240 520 S 1380 486 1480 512 S 1580 536 1640 512" stroke-opacity="0.20" stroke-width="2"/>
-    <path d="M-20 534 C 90 502 150 570 260 540 S 420 492 520 534 S 660 582 760 542 S 900 492 1000 534 S 1140 578 1240 542 S 1380 508 1480 534 S 1580 558 1640 534" stroke-opacity="0.10" stroke-width="2"/>
+  <path d="M900 -80 L1660 120 L1660 360 L820 60 Z" fill="url(#sheen)"/>
+  <path d="M980 700 C 1120 560 1280 520 1620 470 L1620 700 Z" fill="#e0a464" opacity="0.045"/>
+
+  <g stroke="#e0a464" fill="none" stroke-linecap="round">
+    <path d="M-20 520 C 90 488 150 556 260 526 S 420 478 520 520 S 660 568 760 528 S 900 478 1000 520 S 1140 564 1240 528 S 1380 494 1480 520 S 1580 544 1640 520" stroke-opacity="0.18" stroke-width="1.6"/>
+    <path d="M-20 544 C 90 512 150 580 260 550 S 420 502 520 544 S 660 592 760 552 S 900 502 1000 544 S 1140 588 1240 552 S 1380 518 1480 544 S 1580 568 1640 544" stroke-opacity="0.08" stroke-width="1.4"/>
   </g>
 
-  <ellipse cx="330" cy="330" rx="260" ry="250" fill="#d99a5b" opacity="0.10"/>
+  <rect x="18" y="18" width="1564" height="584" rx="28" fill="none" stroke="#e7c9a2" stroke-opacity="0.16"/>
+  <rect x="27" y="27" width="1546" height="566" rx="22" fill="none" stroke="#e7c9a2" stroke-opacity="0.06"/>
+
+  <ellipse cx="330" cy="330" rx="262" ry="252" fill="#e0a464" opacity="0.12"/>
 
   <g transform="translate(330 320) rotate(-6)">
-    <rect x="-152" y="-268" width="304" height="536" rx="42" fill="#0a0809" stroke="#3b2c22" stroke-width="2"/>
-    <rect x="-138" y="-254" width="276" height="508" rx="32" fill="#171217"/>
-    <rect x="-34" y="-244" width="68" height="12" rx="6" fill="#0a0809"/>
+    <rect x="-154" y="-270" width="308" height="540" rx="46" fill="#080607" stroke="url(#edge)" stroke-width="2"/>
+    <rect x="-146" y="-262" width="292" height="524" rx="40" fill="none" stroke="#f4e6d2" stroke-opacity="0.06"/>
+    <rect x="-138" y="-254" width="276" height="508" rx="32" fill="url(#screen)"/>
+    <rect x="-34" y="-244" width="68" height="12" rx="6" fill="#080607"/>
 
     <rect x="-112" y="-208" width="224" height="224" rx="20" fill="url(#art)"/>
+    <rect x="-112" y="-208" width="224" height="224" rx="20" fill="none" stroke="#f4e6d2" stroke-opacity="0.18"/>
+
     <g transform="translate(0 -96)">
-      <circle r="78" fill="#120d0a" opacity="0.55"/>
-      <circle r="74" fill="none" stroke="#f3e6d4" stroke-opacity="0.14"/>
-      <circle r="54" fill="none" stroke="#f3e6d4" stroke-opacity="0.12"/>
+      <circle r="80" fill="#120d0a" opacity="0.52"/>
+      <circle r="75" fill="none" stroke="#f4e6d2" stroke-opacity="0.15"/>
+      <circle r="56" fill="none" stroke="#f4e6d2" stroke-opacity="0.12"/>
+      <circle r="54" fill="none" stroke="#f4e6d2" stroke-opacity="0.06"/>
       <circle r="30" fill="url(#disc)"/>
       <circle r="6" fill="#171217"/>
     </g>
 
-    <rect x="-112" y="46" width="150" height="13" rx="6.5" fill="#f3e6d4" opacity="0.92"/>
-    <rect x="-112" y="70" width="104" height="9" rx="4.5" fill="#f3e6d4" opacity="0.42"/>
+    <g transform="translate(-88 -214) scale(0.34) translate(-54 -54)">
+      <path fill-rule="evenodd" fill="#f7ecdc" fill-opacity="0.9" d="M21.71,55.24 L19.79,58.29 L22.33,61.53 L34.82,62.54 L27.21,72.50 L27.92,76.56 L31.47,77.16 L39.03,68.33 L33.34,55.54 Z M76.53,30.84 L80.08,31.44 L80.79,35.50 L73.18,45.46 L85.67,46.47 L88.21,49.71 L86.29,52.76 L74.66,52.46 L68.97,39.67 Z M35.31,41.52 L57.23,31.76 L61.84,31.03 L66.19,32.70 L69.12,36.32 L77.25,54.59 L77.98,59.20 L76.31,63.54 L72.69,66.48 L50.77,76.24 L46.16,76.97 L41.81,75.30 L38.88,71.68 L30.75,53.41 L30.02,48.80 L31.69,44.46 L35.31,41.52 Z M50,43.5 L63.5,40.5 C64.8,40.2 66,41.2 66,42.5 L66,58.5 A4.8,4.8 0 1,1 62,53.8 L62,46.4 L52,48.6 L52,61.5 A4.8,4.8 0 1,1 48,56.8 L48,45.8 C48,44.7 48.8,43.8 50,43.5 Z"/>
+    </g>
 
-    <rect x="-112" y="104" width="224" height="4" rx="2" fill="#f3e6d4" opacity="0.16"/>
-    <rect x="-112" y="104" width="96" height="4" rx="2" fill="#d99a5b"/>
-    <circle cx="-16" cy="106" r="5" fill="#f3e6d4"/>
+    <rect x="-112" y="46" width="156" height="13" rx="6.5" fill="#f7ecdc" opacity="0.94"/>
+    <rect x="-112" y="70" width="106" height="9" rx="4.5" fill="#f7ecdc" opacity="0.42"/>
 
-    <path d="M-86 166 l-16 12 v-24 z" fill="#f3e6d4" opacity="0.55"/>
-    <path d="M-58 166 l16 12 v-24 z" fill="#f3e6d4" opacity="0.55"/>
-    <circle cx="0" cy="166" r="26" fill="#f3e6d4"/>
+    <rect x="-112" y="104" width="224" height="4" rx="2" fill="#f7ecdc" opacity="0.16"/>
+    <rect x="-112" y="104" width="98" height="4" rx="2" fill="#e0a464"/>
+    <circle cx="-14" cy="106" r="5" fill="#f7ecdc"/>
+
+    <path d="M-86 166 l-16 12 v-24 z" fill="#f7ecdc" opacity="0.55"/>
+    <path d="M-58 166 l16 12 v-24 z" fill="#f7ecdc" opacity="0.55"/>
+    <circle cx="0" cy="166" r="26" fill="url(#goldText)"/>
     <path d="M-6 154 l18 12 l-18 12 z" fill="#171217"/>
-    <path d="M58 166 l16 12 v-24 z" fill="#f3e6d4" opacity="0.55"/>
-    <path d="M86 166 l-16 12 v-24 z" fill="#f3e6d4" opacity="0.55"/>
+    <path d="M58 166 l16 12 v-24 z" fill="#f7ecdc" opacity="0.55"/>
+    <path d="M86 166 l-16 12 v-24 z" fill="#f7ecdc" opacity="0.55"/>
+
+    <rect x="-130" y="-244" width="120" height="480" rx="30" fill="#ffffff" opacity="0.018"/>
   </g>
 
   <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-    <g>
-      <rect x="720" y="170" width="316" height="44" rx="22" fill="url(#pill)" stroke="#d99a5b" stroke-opacity="0.35"/>
-      <circle cx="744" cy="192" r="5" fill="#d99a5b"/>
-      <text x="762" y="198" font-size="16" letter-spacing="2.5" fill="#e9d6bd" opacity="0.9">V1.0.5 · STILL IN BETA</text>
+    <circle cx="960" cy="118" r="55" fill="url(#glass)" stroke="#e7c9a2" stroke-opacity="0.40"/>
+    <circle cx="960" cy="118" r="47" fill="none" stroke="#f4e6d2" stroke-opacity="0.10"/>
+    <g transform="translate(960 118) scale(0.86) translate(-54 -54)">
+      <path fill-rule="evenodd" fill="#f7ecdc" d="M21.71,55.24 L19.79,58.29 L22.33,61.53 L34.82,62.54 L27.21,72.50 L27.92,76.56 L31.47,77.16 L39.03,68.33 L33.34,55.54 Z M76.53,30.84 L80.08,31.44 L80.79,35.50 L73.18,45.46 L85.67,46.47 L88.21,49.71 L86.29,52.76 L74.66,52.46 L68.97,39.67 Z M35.31,41.52 L57.23,31.76 L61.84,31.03 L66.19,32.70 L69.12,36.32 L77.25,54.59 L77.98,59.20 L76.31,63.54 L72.69,66.48 L50.77,76.24 L46.16,76.97 L41.81,75.30 L38.88,71.68 L30.75,53.41 L30.02,48.80 L31.69,44.46 L35.31,41.52 Z M50,43.5 L63.5,40.5 C64.8,40.2 66,41.2 66,42.5 L66,58.5 A4.8,4.8 0 1,1 62,53.8 L62,46.4 L52,48.6 L52,61.5 A4.8,4.8 0 1,1 48,56.8 L48,45.8 C48,44.7 48.8,43.8 50,43.5 Z"/>
     </g>
-    <text x="716" y="334" font-size="138" font-weight="700" letter-spacing="-5" fill="#f6ead8">Toffee</text>
-    <text x="722" y="388" font-size="21" letter-spacing="7.5" fill="#d9b892" opacity="0.85">MUSIC PLAYER FOR ANDROID</text>
-    <rect x="722" y="428" width="446" height="2" fill="#f3e6d4" opacity="0.12"/>
-    <text x="722" y="474" font-size="18" letter-spacing="1.2" fill="#cbb49c" opacity="0.75">Open source · GPL-3.0 · No ads · No trackers</text>
-    <text x="722" y="566" font-size="15" letter-spacing="1.5" fill="#f3e6d4" opacity="0.28">github.com/lakshyarj02/Toffee</text>
+
+    <text x="960" y="318" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="148" font-weight="700" letter-spacing="-3" fill="url(#goldText)">Toffee</text>
+    <text x="960" y="370" text-anchor="middle" font-size="19" letter-spacing="8" fill="#d8b892" opacity="0.88">MUSIC PLAYER FOR ANDROID</text>
+
+    <path d="M760 404 L1160 404" stroke="#f4e6d2" stroke-opacity="0.14" stroke-width="1"/>
+    <path d="M958 398 L966 404 L958 410 L950 404 Z" fill="#e0a464" opacity="0.8"/>
+
+    <rect x="810" y="432" width="300" height="42" rx="21" fill="url(#glass)" stroke="#e0a464" stroke-opacity="0.38"/>
+    <circle cx="836" cy="453" r="4.5" fill="#e0a464"/>
+    <text x="854" y="459" font-size="14.5" letter-spacing="2.4" fill="#f0dcc4" opacity="0.92">V1.0.5 · STILL IN BETA</text>
+
+    <text x="960" y="520" text-anchor="middle" font-size="17" letter-spacing="1.4" fill="#cdb69e" opacity="0.72">Open source · GPL-3.0 · No ads · No trackers</text>
+    <text x="960" y="568" text-anchor="middle" font-size="13.5" letter-spacing="1.6" fill="#f4e6d2" opacity="0.28">github.com/lakshyarj02/Toffee</text>
   </g>
+
+  <rect width="1600" height="620" fill="url(#vignette)"/>
 </svg>
