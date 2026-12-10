@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Toffee — a sleek music player for Android" width="100%">
+  <img src="assets/banner.svg?v=2" alt="Toffee — a sleek music player for Android" width="100%">
 </p>
 
 <div align="center">
