@@ -1624,6 +1624,15 @@ button {
 }
 
 @media (max-width: 480px) {
+  .nav-actions .icon-btn {
+    display: none;
+  }
+
+  .eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+  }
+
   .hero-art {
     width: 100%;
   }
