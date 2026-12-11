@@ -2,140 +2,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Toffee — Music App for Android</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'toffee-gold': '#E89B3C',
-        'ambient-teal': '#1D4E5F',
-        'light-primary': '#885200',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#E89B3C',
-        'light-on-primary-container': '#5D3700',
-        'light-secondary': '#795832',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FDCFA0',
-        'light-on-secondary-container': '#785731',
-        'light-tertiary': '#00658D',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#52B5EB',
-        'light-on-tertiary-container': '#004461',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#F9F9FF',
-        'light-on-background': '#1A1C20',
-        'light-surface': '#F9F9FF',
-        'light-surface-dim': '#D9D9DF',
-        'light-surface-bright': '#F9F9FF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F3F3F9',
-        'light-surface-container': '#EDEDF3',
-        'light-surface-container-high': '#E8E8ED',
-        'light-surface-container-highest': '#E2E2E8',
-        'light-on-surface': '#1A1C20',
-        'light-surface-variant': '#F4DFCC',
-        'light-on-surface-variant': '#524436',
-        'light-outline': '#857464',
-        'light-outline-variant': '#D7C3B1',
-        'dark-primary': '#FFB969',
-        'dark-on-primary': '#482900',
-        'dark-primary-container': '#E89B3C',
-        'dark-on-primary-container': '#5D3700',
-        'dark-secondary': '#EBBE91',
-        'dark-on-secondary': '#452B09',
-        'dark-secondary-container': '#5F401D',
-        'dark-on-secondary-container': '#D8AD81',
-        'dark-tertiary': '#82CFFF',
-        'dark-on-tertiary': '#00344B',
-        'dark-tertiary-container': '#52B5EB',
-        'dark-on-tertiary-container': '#004461',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#111317',
-        'dark-on-background': '#E2E2E8',
-        'dark-surface': '#111317',
-        'dark-surface-dim': '#111317',
-        'dark-surface-bright': '#37393E',
-        'dark-surface-container-lowest': '#0C0E12',
-        'dark-surface-container-low': '#1A1C20',
-        'dark-surface-container': '#1E2024',
-        'dark-surface-container-high': '#282A2E',
-        'dark-surface-container-highest': '#333539',
-        'dark-on-surface': '#E2E2E8',
-        'dark-surface-variant': '#524436',
-        'dark-on-surface-variant': '#D7C3B1',
-        'dark-outline': '#A08E7D',
-        'dark-outline-variant': '#524436',
-      },
-      borderRadius: {
-        'sm': '8px',
-        'DEFAULT': '12px',
-        'md': '16px',
-        'lg': '24px',
-        'xl': '32px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'script': ['"Satisfy"', 'sans-serif'],
-        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'mono': ['"Fira Code"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '800' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
-        'script-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
-        'script-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
-        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '450ms',
-        'ambient-float': '6000ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'ambient-float': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'ambient-float': 'ease-in-out',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="web/tailwind.css">
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style data-stitch-css-vh="bdd43b2ff9aa6a49===
@@ -523,9 +392,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div data-parallax="0.04" class="parallax-layer relative z-10 w-72 sm:w-80 rounded-xl bg-dark-surface-container-lowest p-gutter-sm border border-dark-outline-variant shadow-2xl">
                 <div class="relative overflow-hidden rounded-lg bg-dark-surface aspect-[9/19]">
                   <img id="phone-screen-home" src="web/img/home.jpg" alt="Toffee Home screen showing Hop in, Recently Played, and Most Played tracks" class="phone-screen-img absolute inset-0 w-full h-full object-cover transition-opacity duration-surface-enter">
-                  <img id="phone-screen-moods" src="web/img/search.jpg" alt="Toffee Search screen with Moods and moments grid" class="phone-screen-img absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-surface-enter">
-                  <img id="phone-screen-player" src="web/img/player.jpg" alt="Toffee Now Playing screen with OPUS badge and ambient crimson background" class="phone-screen-img absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-surface-enter">
-                  <img id="phone-screen-artist" src="web/img/artist.jpg" alt="Toffee Artist profile screen with New release and Top songs" class="phone-screen-img absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-surface-enter">
+                  <img id="phone-screen-moods" src="web/img/search.jpg" alt="Toffee Search screen with Moods and moments grid" loading="lazy" decoding="async" class="phone-screen-img absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-surface-enter">
+                  <img id="phone-screen-player" src="web/img/player.jpg" alt="Toffee Now Playing screen with OPUS badge and ambient crimson background" loading="lazy" decoding="async" class="phone-screen-img absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-surface-enter">
+                  <img id="phone-screen-artist" src="web/img/artist.jpg" alt="Toffee Artist profile screen with New release and Top songs" loading="lazy" decoding="async" class="phone-screen-img absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-surface-enter">
                 </div>
               </div>
 
