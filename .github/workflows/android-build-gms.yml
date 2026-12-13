@@ -1,0 +1,67 @@
+name: Build Toffee GMS APK
+
+# manual only, run it from the Actions tab when you want to test blue tick and google login
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Universal GMS Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unpack Toffee.zip if present
+        run: |
+          if [ -f "Toffee.zip" ]; then
+            echo "Extracting Toffee.zip..."
+            unzip -oq Toffee.zip
+          fi
+          chmod +x gradlew
+
+      - name: Check google-services.json
+        run: |
+          test -f app/src/gms/google-services.json || { echo "::error::app/src/gms/google-services.json is missing"; exit 1; }
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Accept Android SDK licenses
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Set Up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+
+      # no release keystore secrets here on purpose, so the build is signed with app/persistent-debug.keystore,
+      # the same key whose SHA-1 is registered in Firebase, google sign-in only works with that exact key
+      - name: Build Toffee GMS Release APK
+        run: |
+          ./gradlew :app:assembleUniversalGmsRelease --no-configuration-cache --console=plain --warning-mode summary
+
+      - name: Package Toffee-gms.apk
+        run: |
+          mkdir -p dist
+          APK_PATH=$(find app/build/outputs/apk/universalGms/release -name "*.apk" | head -n 1)
+          if [ -z "$APK_PATH" ]; then
+            echo "::error::GMS APK was not found."
+            exit 1
+          fi
+          cp "$APK_PATH" dist/Toffee-gms.apk
+
+      - name: Upload Toffee-GMS-APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Toffee-GMS-APK
+          path: dist/Toffee-gms.apk
+          retention-days: 14
