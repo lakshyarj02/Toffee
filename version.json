@@ -1,0 +1,24 @@
+{
+  "versionName": "1.0.6",
+  "versionCode": 84,
+  "releaseDate": "2026-12-14",
+  "minAndroidVersion": "Android 7.0+",
+  "apkSize": "53.6 MB",
+  "apkDownloadUrl": "https://github.com/lakshyarj02/Toffee/releases/latest/download/Toffee.apk",
+  "updateStatus": "latest",
+  "releaseNotes": [
+    "Player open and collapse animation is now about twice as fast.",
+    "Lighter glass, shadows and animated background on budget phones.",
+    "Media notification clears when playback is paused or the app is closed.",
+    "Smoother scrolling through Home, Search and Library.",
+    "Google sign-in and blue tick support in the GMS build.",
+    "Stability fixes and polish across the app."
+  ],
+  "releaseHistory": [
+    { "versionName": "1.0.6", "releaseDate": "2026-12-14" },
+    { "versionName": "1.0.5", "releaseDate": "2026-12-08" },
+    { "versionName": "1.0.4", "releaseDate": "2026-12-08" },
+    { "versionName": "1.0.3", "releaseDate": "2026-12-08" },
+    { "versionName": "1.0.2", "releaseDate": "2026-12-08" }
+  ]
+}
