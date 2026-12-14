@@ -1155,7 +1155,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           if (gh && gh.tag_name) {
             var version = String(gh.tag_name).replace(/^v/, '');
-            var apkAsset = (gh.assets || []).find(function (a) {
+            var assets = gh.assets || [];
+            // the GMS build may sit next to the normal APK in the same release, so always prefer Toffee.apk
+            var apkAsset = assets.find(function (a) {
+              return a.name && a.name.toLowerCase() === 'toffee.apk';
+            }) || assets.find(function (a) {
               return a.name && a.name.toLowerCase().endsWith('.apk');
             });
             var apiNotes = gh.body ? gh.body.split('\n').map(function (line) {
