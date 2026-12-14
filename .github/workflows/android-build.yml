@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Universal FOSS Release APK
+    name: Build Universal GMS Release APK
     runs-on: ubuntu-latest
 
     steps:
@@ -69,12 +69,12 @@ jobs:
           KEY_ALIAS: toffee
           KEY_PASSWORD: ${{ secrets.TOFFEE_KEYSTORE_PASSWORD }}
         run: |
-          ./gradlew :app:assembleUniversalFossRelease --no-configuration-cache --console=plain --warning-mode summary
+          ./gradlew :app:assembleUniversalGmsRelease --no-configuration-cache --console=plain --warning-mode summary
 
       - name: Package Toffee.apk
         run: |
           mkdir -p dist
-          APK_PATH=$(find app/build/outputs/apk/universalFoss/release -name "*.apk" | head -n 1)
+          APK_PATH=$(find app/build/outputs/apk/universalGms/release -name "*.apk" | head -n 1)
           if [ -z "$APK_PATH" ]; then
             echo "::error::Release APK was not found."
             exit 1
