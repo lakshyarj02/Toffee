@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Toffee — Your Music. Your Mood. Your Toffee.</title>
-  <meta name="description" content="Discover Toffee for Android. Personalise your listening, explore your library, fine-tune Audio Lab, and download the latest Android APK (v1.0.6).">
+  <meta name="description" content="Discover Toffee for Android. Personalise your listening, explore your library, fine-tune Audio Lab, and download the latest Android APK (v1.0.10).">
   <link rel="icon" type="image/svg+xml" href="web/favicon.svg">
   <meta property="og:image" content="https://lakshyarj02.github.io/Toffee/web/img/og.jpg">
   <meta property="og:url" content="https://lakshyarj02.github.io/Toffee/">
@@ -402,7 +402,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <header class="flex flex-wrap items-center justify-between gap-gutter-md">
                 <div>
                   <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Current Android Release</p>
-                  <h3 id="release-version-title" class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">Toffee v1.0.6</h3>
+                  <h3 id="release-version-title" class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">Toffee v1.0.10</h3>
                 </div>
                 <span id="release-status-pill" class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant/50 font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">latest</span>
               </header>
@@ -411,7 +411,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
                 <div class="p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant/40">
                   <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Version</p>
-                  <p id="meta-version" class="font-mono text-mono-md text-dark-on-surface tabular-nums mt-gutter-xs" data-design-text-token="mono-md">v1.0.6 (84)</p>
+                  <p id="meta-version" class="font-mono text-mono-md text-dark-on-surface tabular-nums mt-gutter-xs" data-design-text-token="mono-md">v1.0.10 (90)</p>
                 </div>
                 <div class="p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant/40">
                   <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Compatibility</p>
@@ -419,11 +419,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant/40">
                   <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">APK Size</p>
-                  <p id="meta-size" class="font-mono text-mono-md text-dark-on-surface tabular-nums mt-gutter-xs" data-design-text-token="mono-md">53.6 MB</p>
+                  <p id="meta-size" class="font-mono text-mono-md text-dark-on-surface tabular-nums mt-gutter-xs" data-design-text-token="mono-md">54.0 MB</p>
                 </div>
                 <div class="p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant/40">
                   <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Release Date</p>
-                  <p id="meta-date" class="font-mono text-mono-md text-dark-on-surface tabular-nums mt-gutter-xs" data-design-text-token="mono-md">2026-12-14</p>
+                  <p id="meta-date" class="font-mono text-mono-md text-dark-on-surface tabular-nums mt-gutter-xs" data-design-text-token="mono-md">2026-12-16</p>
                 </div>
               </div>
 
@@ -431,12 +431,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
                 <p class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Latest Release Notes</p>
                 <ul id="release-notes-list" class="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant list-disc pl-gutter-lg">
-                  <li>Player open and collapse animation is now about twice as fast.</li>
-                  <li>Lighter glass, shadows and animated background on budget phones.</li>
-                  <li>Media notification clears when playback is paused or the app is closed.</li>
-                  <li>Smoother scrolling through Home, Search and Library.</li>
-                  <li>Google sign-in and blue tick support in the GMS build.</li>
-                  <li>Stability fixes and polish across the app.</li>
+                  <li>Video playback now starts immediately after a quality change, next song, or picking video from audio-only. No more endless loading spinner.</li>
+                  <li>Lyrics stay in sync and no longer get cut; the current line has a smoother animation and the lyrics card sits a little higher.</li>
+                  <li>Fresh install now goes straight from sign-in to Home, without setup or tutorial pages in between.</li>
+                  <li>Home starts with New release songs (Hindi, Punjabi, Haryanvi) tiles, then Recently played, then the rest of your library.</li>
+                  <li>No more 'Local offline mode / No source pack installed' popup flash when the app opens.</li>
+                  <li>The update notification now stays until you actually update the app.</li>
+                  <li>Smaller stability and polish fixes across the app.</li>
                 </ul>
               </div>
 
@@ -444,7 +445,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <footer class="flex flex-wrap items-center justify-between gap-gutter-md">
                 <a id="download-apk-btn" href="https://github.com/lakshyarj02/Toffee/releases/latest/download/Toffee.apk" download class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-105 active:scale-95">
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
-                  <span id="download-apk-label" data-design-text-token="label-lg">Download APK (v1.0.6)</span>
+                  <span id="download-apk-label" data-design-text-token="label-lg">Download APK (v1.0.10)</span>
                 </a>
                 <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Verified Android APK • Direct Download</span>
               </footer>

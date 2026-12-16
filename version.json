@@ -1,24 +1,48 @@
 {
-  "versionName": "1.0.6",
-  "versionCode": 84,
-  "releaseDate": "2026-12-14",
+  "versionName": "1.0.10",
+  "versionCode": 90,
+  "releaseDate": "2026-12-16",
   "minAndroidVersion": "Android 7.0+",
-  "apkSize": "53.6 MB",
+  "apkSize": "54.0 MB",
   "apkDownloadUrl": "https://github.com/lakshyarj02/Toffee/releases/latest/download/Toffee.apk",
   "updateStatus": "latest",
   "releaseNotes": [
-    "Player open and collapse animation is now about twice as fast.",
-    "Lighter glass, shadows and animated background on budget phones.",
-    "Media notification clears when playback is paused or the app is closed.",
-    "Smoother scrolling through Home, Search and Library.",
-    "Google sign-in and blue tick support in the GMS build.",
-    "Stability fixes and polish across the app."
+    "Video playback now starts immediately after a quality change, next song, or picking video from audio-only. No more endless loading spinner.",
+    "Lyrics stay in sync and no longer get cut; the current line has a smoother animation and the lyrics card sits a little higher.",
+    "Fresh install now goes straight from sign-in to Home, without setup or tutorial pages in between.",
+    "Home starts with New release songs (Hindi, Punjabi, Haryanvi) tiles, then Recently played, then the rest of your library.",
+    "No more 'Local offline mode / No source pack installed' popup flash when the app opens.",
+    "The update notification now stays until you actually update the app.",
+    "Smaller stability and polish fixes across the app."
   ],
   "releaseHistory": [
-    { "versionName": "1.0.6", "releaseDate": "2026-12-14" },
-    { "versionName": "1.0.5", "releaseDate": "2026-12-08" },
-    { "versionName": "1.0.4", "releaseDate": "2026-12-08" },
-    { "versionName": "1.0.3", "releaseDate": "2026-12-08" },
-    { "versionName": "1.0.2", "releaseDate": "2026-12-08" }
+    {
+      "versionName": "1.0.10",
+      "releaseDate": "2026-12-16"
+    },
+    {
+      "versionName": "1.0.8",
+      "releaseDate": "2026-12-15"
+    },
+    {
+      "versionName": "1.0.6",
+      "releaseDate": "2026-12-14"
+    },
+    {
+      "versionName": "1.0.5",
+      "releaseDate": "2026-12-08"
+    },
+    {
+      "versionName": "1.0.4",
+      "releaseDate": "2026-12-08"
+    },
+    {
+      "versionName": "1.0.3",
+      "releaseDate": "2026-12-08"
+    },
+    {
+      "versionName": "1.0.2",
+      "releaseDate": "2026-12-08"
+    }
   ]
 }
