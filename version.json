@@ -1,21 +1,24 @@
 {
-  "versionName": "1.0.10",
-  "versionCode": 90,
-  "releaseDate": "2026-12-16",
+  "versionName": "1.0.11",
+  "versionCode": 91,
+  "releaseDate": "2026-12-19",
   "minAndroidVersion": "Android 7.0+",
   "apkSize": "54.0 MB",
   "apkDownloadUrl": "https://github.com/lakshyarj02/Toffee/releases/latest/download/Toffee.apk",
   "updateStatus": "latest",
   "releaseNotes": [
-    "Video playback now starts immediately after a quality change, next song, or picking video from audio-only. No more endless loading spinner.",
-    "Lyrics stay in sync and no longer get cut; the current line has a smoother animation and the lyrics card sits a little higher.",
-    "Fresh install now goes straight from sign-in to Home, without setup or tutorial pages in between.",
-    "Home starts with New release songs (Hindi, Punjabi, Haryanvi) tiles, then Recently played, then the rest of your library.",
-    "No more 'Local offline mode / No source pack installed' popup flash when the app opens.",
-    "The update notification now stays until you actually update the app.",
-    "Smaller stability and polish fixes across the app."
+    "Instant Login page on first open followed directly by Indian Artist Selection with similar-artist suggestions.",
+    "Home screen now starts immediately with Quick Picks, Made for you today, Daylist, and genre mixes.",
+    "Hindi songs & mixes fallback even if artist selection is skipped.",
+    "Fixed video buffering stalls when seeking or skipping songs (nearest-keyframe seek, direct progressive playback for background video, and fast resume).",
+    "Music now stops cleanly when swiping the app away from recents.",
+    "Smaller stability and performance improvements."
   ],
   "releaseHistory": [
+    {
+      "versionName": "1.0.11",
+      "releaseDate": "2026-12-19"
+    },
     {
       "versionName": "1.0.10",
       "releaseDate": "2026-12-16"
