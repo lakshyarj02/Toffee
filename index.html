@@ -1,1307 +1,155 @@
-<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Toffee — Your Music. Your Mood. Your Toffee.</title>
-  <meta name="description" content="Discover Toffee for Android. Personalise your listening, explore your library, fine-tune Audio Lab, and download the latest Android APK (v1.0.10).">
-  <link rel="icon" type="image/svg+xml" href="web/favicon.svg">
-  <meta property="og:image" content="https://lakshyarj02.github.io/Toffee/web/img/og.jpg">
-  <meta property="og:url" content="https://lakshyarj02.github.io/Toffee/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://lakshyarj02.github.io/Toffee/web/img/og.jpg">
-  <meta property="og:title" content="Toffee — Official Android Music App">
-  <meta property="og:description" content="Discover a new way to experience music on Android. Personalise your listening, explore your library, and make every moment yours.">
-  <meta property="og:type" content="website">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'brand-violet': '#8B5CF6',
-        'brand-blue': '#3B82F6',
-        'brand-pink': '#EC4899',
-        'success': '#34D399',
-        'warning': '#FBBF24',
-        'dark-primary': '#D0BCFF',
-        'dark-on-primary': '#3C0091',
-        'dark-primary-container': '#A078FF',
-        'dark-on-primary-container': '#14003B',
-        'dark-secondary': '#ADC6FF',
-        'dark-on-secondary': '#002E6A',
-        'dark-secondary-container': '#0566D9',
-        'dark-on-secondary-container': '#E6ECFF',
-        'dark-tertiary': '#FFB0CD',
-        'dark-on-tertiary': '#640039',
-        'dark-tertiary-container': '#F751A1',
-        'dark-on-tertiary-container': '#250012',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#13131A',
-        'dark-on-background': '#E4E1EB',
-        'dark-surface': '#13131A',
-        'dark-surface-dim': '#13131A',
-        'dark-surface-bright': '#393840',
-        'dark-surface-container-lowest': '#0E0E14',
-        'dark-surface-container-low': '#1B1B22',
-        'dark-surface-container': '#1F1F26',
-        'dark-surface-container-high': '#2A2931',
-        'dark-surface-container-highest': '#34343C',
-        'dark-on-surface': '#E4E1EB',
-        'dark-surface-variant': '#494454',
-        'dark-on-surface-variant': '#CBC3D7',
-        'dark-outline': '#958EA0',
-        'dark-outline-variant': '#494454',
-        'dark-inverse-surface': '#E4E1EB',
-        'dark-inverse-on-surface': '#303037',
-        'dark-inverse-primary': '#6D3BD7',
-        'dark-shadow': '#000000',
-        'dark-scrim': '#000000',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '10px',
-        'md': '14px',
-        'lg': '20px',
-        'xl': '28px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section-sm': '48px',
-        'section-lg': '96px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Afacad Flux"', 'sans-serif'],
-        'headline': ['"Afacad Flux"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
-        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
-        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '300ms',
-        'ambient-float': '4000ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'ambient-float': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
-        'ambient-float': 'ease-in-out',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-    @keyframes floatReverse {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(12px) rotate(3deg); }
-    }
-    @keyframes driftOrb {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      33% { transform: translate3d(28px, -22px, 0) scale(1.06); }
-      66% { transform: translate3d(-22px, 18px, 0) scale(0.96); }
-    }
-    @keyframes eqPulse {
-      0%, 100% { transform: scaleY(0.35); }
-      50% { transform: scaleY(1); }
-    }
-    .animate-float-slow {
-      animation: floatSlow 5s ease-in-out infinite;
-    }
-    .animate-float-reverse {
-      animation: floatReverse 6.5s ease-in-out infinite;
-    }
-    .animate-drift-orb {
-      animation: driftOrb 14s ease-in-out infinite;
-    }
-    .eq-bar {
-      transform-origin: bottom;
-      animation: eqPulse 1.2s ease-in-out infinite;
-    }
-    .liquid-glass {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 12px 32px -12px rgba(0, 0, 0, 0.5);
-    }
-    .liquid-glass-title {
-      display: inline-block;
-      padding: 8px 20px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(208, 188, 255, 0.06) 50%, rgba(255, 176, 205, 0.08) 100%);
-      backdrop-filter: blur(14px) saturate(170%);
-      -webkit-backdrop-filter: blur(14px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px -10px rgba(139, 92, 246, 0.25);
-    }
-    .toffee-ambient-mesh {
-      background:
-        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 85% 35%, rgba(236, 72, 153, 0.2) 0%, transparent 45%),
-        radial-gradient(circle at 45% 80%, rgba(59, 130, 246, 0.16) 0%, transparent 50%);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .animate-float-slow, .animate-float-reverse, .animate-drift-orb, .eq-bar { animation: none !important; }
-    }
-    /* the sticky glass header must not cover a section title when a nav link jumps to it */
-    html { scroll-padding-top: 104px; }
-    body.modal-open { overflow: hidden; }
-    .shot-img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    #lightbox-modal img, #terms-modal, #privacy-modal, #contact-modal { overscroll-behavior: contain; }
-  </style>
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Toffee – Music streaming</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="d9332ef3-8998-4085-a358-29b704d6ccaf" data-page="index.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
 </head>
-<body class="relative bg-dark-background text-dark-on-background font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
-
-  <!-- Fast GPU-Friendly Toffee-Inspired Ambient Background -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 toffee-ambient-mesh"></div>
-
-  <!-- Scroll Progress Indicator -->
-  <div aria-hidden="true" class="fixed top-0 left-0 right-0 z-50 h-1 bg-dark-surface-container-lowest">
-    <div id="scroll-progress" class="h-full bg-gradient-to-r from-brand-violet via-brand-blue to-brand-pink transition-transform duration-state-change origin-left scale-x-0"></div>
-  </div>
-
-  <!-- Optional Announcement Banner (driven by media-config.json) -->
-  <div id="announcement-bar" hidden class="relative z-40 bg-dark-surface-container-high border-b border-dark-outline-variant/40 px-gutter-lg py-gutter-sm text-center">
-    <a id="announcement-link" href="#download" class="inline-flex items-center gap-gutter-sm font-label text-label-sm text-dark-primary hover:underline">
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
-      <span id="announcement-text" data-design-text-token="label-sm"></span>
-    </a>
-  </div>
-
-  <!-- Sticky Apple Liquid Glass Header -->
-  <header class="sticky top-1 z-40 mx-auto max-w-6xl px-gutter-md sm:px-gutter-lg pt-gutter-md">
-    <nav aria-label="Primary navigation" class="liquid-glass flex items-center justify-between gap-gutter-sm sm:gap-gutter-md px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-full">
-      <a href="#hero" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full">
-        <img src="web/favicon.svg" alt="Toffee logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover ring-2 ring-dark-primary/50 shadow-md">
-        <span class="font-headline text-headline-md text-dark-on-surface tracking-tight" data-design-text-token="headline-md">TOFFEE</span>
-      </a>
-
-      <div class="hidden lg:flex items-center gap-gutter-lg">
-        <a href="#features" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Features</a>
-        <a href="#showcase" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Screenshots</a>
-        <a href="#story" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Story</a>
-        <a href="#install-guide" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Install</a>
-        <a href="#faq" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">FAQ</a>
-      </div>
-
-      <div class="flex items-center gap-gutter-sm shrink-0">
-        <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full liquid-glass font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">
-          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">android</span>
-          Android Only
-        </span>
-        <!-- COMPONENT: button-with-icon -->
-        <a href="#download" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs sm:gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-xs sm:py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg whitespace-nowrap transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
-          <span data-design-text-token="label-lg">Download Toffee</span>
-        </a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="relative z-10 min-h-screen overflow-x-hidden">
-
-    <!-- 1. HERO SECTION -->
-    <section id="hero" class="relative max-w-6xl mx-auto px-gutter-lg pt-section-sm pb-section-sm">
-      <!-- Toffee-Inspired Animated Hero Backdrop with Smooth Scroll Parallax -->
-      <div id="hero-parallax-bg" aria-hidden="true" class="pointer-events-none absolute inset-x-0 -top-8 h-[600px] overflow-hidden rounded-xl border border-dark-outline-variant/30">
-        <img src="web/img/app-home.jpg" alt class="w-full h-full object-cover opacity-35 scale-110 animate-drift-orb">
-        <div class="absolute inset-0 bg-gradient-to-br from-brand-blue/25 via-brand-violet/25 to-brand-pink/25"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-dark-background/35 via-dark-background/60 to-dark-background"></div>
-      </div>
-
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-x-gutter-xl items-center pt-gutter-md">
-        <!-- 1. Hero Headline & Supporting Text -->
-        <div class="lg:col-span-7 lg:row-start-1 flex flex-col gap-gutter-md">
-          <div class="liquid-glass inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full w-fit">
-            <span class="material-symbols-outlined text-dark-tertiary text-title-md" aria-hidden="true">android</span>
-            <span class="font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">Exclusively for Android 7.0+</span>
-          </div>
-
-          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="liquid-glass-title font-display text-display-lg-mobile sm:text-display-lg text-dark-on-surface text-balance">
-            Your Music. Your Mood. Your Toffee.
-          </h1>
-
-          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty">
-            Discover a new way to experience music. Personalise your listening, explore your library, and make every moment yours.
-          </p>
-        </div>
-
-        <!-- 2. Apple iPhone-Style Mobile Screen Mockup (Centered in middle on mobile, right column on desktop) -->
-        <div id="hero-phone-wrap" class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-3 flex justify-center py-gutter-sm">
-          <div class="relative w-full max-w-[300px] animate-float-slow">
-            <div aria-hidden="true" class="absolute -inset-4 rounded-xl bg-gradient-to-tr from-brand-violet/35 via-brand-blue/25 to-brand-pink/35 blur-2xl"></div>
-            <div class="liquid-glass relative rounded-xl p-gutter-sm shadow-2xl border border-dark-outline/50">
-              <!-- Apple Dynamic Island + Screen -->
-              <div id="hero-phone-slot" class="relative aspect-[9/19] w-full rounded-lg bg-dark-surface-container-lowest overflow-hidden border border-dark-outline-variant/40">
-                <!-- Dynamic Island Pill -->
-                <div aria-hidden="true" class="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-24 h-5 rounded-full bg-dark-shadow flex items-center justify-end px-2 shadow-md border border-dark-outline-variant/40">
-                  <span class="w-2 h-2 rounded-full bg-dark-surface-container-high"></span>
-                </div>
-                <img src="web/img/app-home.jpg" alt="Toffee App Preview in Apple iPhone frame" decoding="async" class="w-full h-full object-cover">
-                <!-- Home Indicator Bar -->
-                <div aria-hidden="true" class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 w-24 h-1 rounded-full bg-dark-on-surface/70"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Download & Explore Buttons (Placed right below the phone screen on mobile) -->
-        <div class="lg:col-span-7 lg:row-start-2 flex flex-wrap items-center justify-center lg:justify-start gap-gutter-md">
-          <!-- COMPONENT: button-with-icon -->
-          <a href="#download" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary shadow-xl">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
-            <span data-design-text-token="label-lg">Download Toffee</span>
-          </a>
-
-          <!-- COMPONENT: button-secondary-with-icon -->
-          <a href="#features" data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" class="liquid-glass inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full text-dark-on-surface font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
-            <span data-design-text-token="label-lg">Explore Features</span>
-          </a>
-        </div>
-
-        <!-- 4. Floating Liquid Glass Mini Player & Live Waveforms -->
-        <div class="lg:col-span-7 lg:row-start-3 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-          <div class="liquid-glass p-gutter-md rounded-lg flex items-center gap-gutter-md">
-            <div class="w-12 h-12 rounded-md bg-gradient-to-br from-brand-violet to-brand-pink flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-dark-on-primary-container" aria-hidden="true">music_note</span>
-            </div>
-            <div class="min-w-0 flex-1">
-              <p class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Audio Lab Engine</p>
-              <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Skip Silence • Custom EQ</p>
-            </div>
-            <div aria-hidden="true" class="flex items-end gap-1 h-6 shrink-0">
-              <span class="w-1 h-4 rounded-full bg-dark-primary eq-bar" style="animation-delay: 0ms;"></span>
-              <span class="w-1 h-6 rounded-full bg-dark-secondary eq-bar" style="animation-delay: 180ms;"></span>
-              <span class="w-1 h-3 rounded-full bg-dark-tertiary eq-bar" style="animation-delay: 340ms;"></span>
-              <span class="w-1 h-5 rounded-full bg-dark-primary eq-bar" style="animation-delay: 520ms;"></span>
-            </div>
-          </div>
-
-          <div class="liquid-glass p-gutter-md rounded-lg flex items-center gap-gutter-md">
-            <div class="w-12 h-12 rounded-md bg-dark-surface-container-high/80 flex items-center justify-center text-dark-secondary shrink-0">
-              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
-            </div>
-            <div class="min-w-0">
-              <p class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">60 Crafted Features</p>
-              <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Offline Mode • Icon Packs</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. DEDICATED ANDROID DOWNLOAD SECTION -->
-    <section id="download" class="max-w-6xl mx-auto px-gutter-lg py-section-sm border-t border-dark-outline-variant/30">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
-          <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider" data-design-text-token="label-sm">Android APK Release</span>
-          <h2 class="liquid-glass-title font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance" data-design-text-token="display-md">
-            Get Toffee. Start Listening.
-          </h2>
-          <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
-            Release metadata, APK file size, and download links are fetched live from <span class="font-mono text-dark-primary">version.json</span> or GitHub Releases so you never see outdated cached versions.
-          </p>
-
-          <!-- GitHub Releases Integration Option -->
-          <div class="liquid-glass p-gutter-md rounded-lg flex flex-col gap-gutter-sm">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <div class="flex items-center gap-gutter-sm">
-                <span class="material-symbols-outlined text-dark-secondary" aria-hidden="true">sync</span>
-                <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Live Release Source</span>
-              </div>
-              <span id="release-source-badge" class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high font-mono text-mono-sm text-dark-primary" data-design-text-token="mono-sm">version.json</span>
-            </div>
-            <p class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">
-              Supports direct <span class="font-mono">version.json</span> manifests and automatic GitHub Releases APK asset resolution.
-            </p>
-          </div>
-        </div>
-
-        <!-- Dynamic Release Card -->
-        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
-          <article id="release-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="liquid-glass p-gutter-xl rounded-xl flex flex-col gap-gutter-lg">
-            <!-- Loading State -->
-            <div id="release-loading" class="flex items-center gap-gutter-md py-gutter-lg">
-              <span class="material-symbols-outlined text-dark-primary animate-spin" aria-hidden="true">progress_activity</span>
-              <div>
-                <p class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Fetching latest Android release…</p>
-                <p class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Checking version manifest and APK asset metadata.</p>
-              </div>
-            </div>
-
-            <!-- Error State -->
-            <div id="release-error" hidden class="p-gutter-lg rounded-lg bg-dark-error-container/40 border border-dark-error/40 flex flex-col gap-gutter-md">
-              <div class="flex items-start gap-gutter-md">
-                <span class="material-symbols-outlined text-dark-error" aria-hidden="true">error</span>
-                <div>
-                  <p class="font-title text-title-md text-dark-on-error-container" data-design-text-token="title-md">Release service temporarily unavailable</p>
-                  <p id="release-error-msg" class="font-body text-body-md text-dark-on-error-container/90" data-design-text-token="body-md">Could not load live release information. Please retry.</p>
-                </div>
-              </div>
-              <button id="retry-release-btn" type="button" class="w-fit inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-label text-label-lg">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
-                <span data-design-text-token="label-lg">Retry Release Check</span>
-              </button>
-            </div>
-
-            <!-- Loaded / Ready State -->
-            <div id="release-content" hidden class="flex flex-col gap-gutter-lg">
-              <header class="flex flex-wrap items-center justify-between gap-gutter-md">
-                <div>
-                  <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Current Android Release</p>
-                  <h3 id="release-version-title" class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">Toffee v1.0.10</h3>
-                </div>
-                <span id="release-status-pill" class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant/50 font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">latest</span>
-              </header>
-
-              <!-- 4 Key Metadata Cells -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
-                <div class="p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant/40">
-                  <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Version</p>
-                  <p id="meta-version" class="font-mono text-mono-md text-dark-on-surface tabular-nums mt-gutter-xs" data-design-text-token="mono-md">v1.0.10 (90)</p>
-                </div>
-                <div class="p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant/40">
-                  <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Compatibility</p>
-                  <p id="meta-android" class="font-mono text-mono-md text-dark-on-surface mt-gutter-xs" data-design-text-token="mono-md">Android 7.0+</p>
-                </div>
-                <div class="p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant/40">
-                  <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">APK Size</p>
-                  <p id="meta-size" class="font-mono text-mono-md text-dark-on-surface tabular-nums mt-gutter-xs" data-design-text-token="mono-md">54.0 MB</p>
-                </div>
-                <div class="p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant/40">
-                  <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Release Date</p>
-                  <p id="meta-date" class="font-mono text-mono-md text-dark-on-surface tabular-nums mt-gutter-xs" data-design-text-token="mono-md">2026-12-16</p>
-                </div>
-              </div>
-
-              <!-- Release Notes -->
-              <div class="p-gutter-lg rounded-lg bg-dark-surface-container border border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
-                <p class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Latest Release Notes</p>
-                <ul id="release-notes-list" class="flex flex-col gap-gutter-xs font-body text-body-md text-dark-on-surface-variant list-disc pl-gutter-lg">
-                  <li>Video playback now starts immediately after a quality change, next song, or picking video from audio-only. No more endless loading spinner.</li>
-                  <li>Lyrics stay in sync and no longer get cut; the current line has a smoother animation and the lyrics card sits a little higher.</li>
-                  <li>Fresh install now goes straight from sign-in to Home, without setup or tutorial pages in between.</li>
-                  <li>Home starts with New release songs (Hindi, Punjabi, Haryanvi) tiles, then Recently played, then the rest of your library.</li>
-                  <li>No more 'Local offline mode / No source pack installed' popup flash when the app opens.</li>
-                  <li>The update notification now stays until you actually update the app.</li>
-                  <li>Smaller stability and polish fixes across the app.</li>
-                </ul>
-              </div>
-
-              <!-- Download Action -->
-              <footer class="flex flex-wrap items-center justify-between gap-gutter-md">
-                <a id="download-apk-btn" href="https://github.com/lakshyarj02/Toffee/releases/latest/download/Toffee.apk" download class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-105 active:scale-95">
-                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
-                  <span id="download-apk-label" data-design-text-token="label-lg">Download APK (v1.0.10)</span>
-                </a>
-                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Verified Android APK • Direct Download</span>
-              </footer>
-            </div>
-          </article>
-
-          <!-- Release History Accordion -->
-          <details data-component-id="accordion-single" data-component-type="accordion" data-component-variant="single" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-              <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Release History</span>
-              <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-            </summary>
-            <div id="release-history-container" class="pt-gutter-md flex flex-col gap-gutter-sm">
-              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
-                Previous Android APK releases and changelogs will populate here automatically from <span class="font-mono text-dark-primary">version.json</span> or GitHub Releases.
-              </p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. FEATURES SECTION (ALL 60 FEATURES) -->
-    <section id="features" class="max-w-6xl mx-auto px-gutter-lg py-section-sm border-t border-dark-outline-variant/30">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
-        <div class="flex flex-col gap-gutter-sm">
-          <span class="font-label text-label-sm text-dark-primary uppercase tracking-wider" data-design-text-token="label-sm">Complete Feature Directory</span>
-          <h2 class="liquid-glass-title font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance" data-design-text-token="display-md">
-            60 Features Built for Listening.
-          </h2>
-          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
-            Every capability in Toffee organized across 7 interactive groups. Select a category or search to inspect any feature.
-          </p>
-        </div>
-
-        <!-- Feature Search -->
-        <div class="w-full md:w-72">
-          <label for="feature-search" class="sr-only">Search all 60 features</label>
-          <div class="relative flex items-center">
-            <span class="material-symbols-outlined absolute left-gutter-md text-dark-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
-            <input id="feature-search" type="search" placeholder="Filter 60 features…" class="w-full pl-11 pr-gutter-md py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant/60 text-dark-on-surface placeholder:text-dark-outline font-body text-body-md focus:border-dark-primary focus:ring-dark-primary">
-          </div>
-        </div>
-      </div>
-
-      <!-- Category Tabs -->
-      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-xl">
-        <div id="feature-tabs" role="tablist" aria-label="Feature categories" class="flex flex-wrap items-center gap-gutter-sm">
-          <!-- Populated cleanly by JS from the exact 7 groups & 60 features -->
-        </div>
-
-        <div id="feature-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
-          <!-- Populated cleanly by JS with expandable cards -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. APP UI SHOWCASE -->
-    <section id="showcase" class="max-w-6xl mx-auto px-gutter-lg py-section-sm border-t border-dark-outline-variant/30">
-      <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
-        <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider" data-design-text-token="label-sm">App UI Gallery</span>
-        <h2 class="liquid-glass-title font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance" data-design-text-token="display-md">
-          Every Detail. Designed for You.
-        </h2>
-        <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
-          Browse real Toffee Android screenshots in interactive device frames. Tap any uploaded screenshot to inspect it fullscreen.
-        </p>
-      </div>
-
-      <div id="screenshot-gallery" class="flex overflow-x-auto snap-x snap-mandatory gap-gutter-md pb-gutter-sm">
-        <article class="w-[210px] sm:w-[230px] shrink-0 snap-start liquid-glass rounded-xl p-gutter-md flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-1">
-          <div class="aspect-[9/16] rounded-lg overflow-hidden border border-dark-outline-variant/40 bg-dark-surface-container-lowest cursor-pointer" data-lightbox-src="web/img/landing.jpg" data-lightbox-title="Landing &amp; Sign In">
-            <img src="web/img/landing.jpg" alt="Toffee Landing and Sign in screen" decoding="async" class="w-full h-full object-cover">
-          </div>
-          <div><h3 class="font-title text-title-md text-dark-on-surface">Landing &amp; Sign In</h3><p class="font-label text-label-sm text-dark-on-surface-variant">Onboarding &amp; Getting Started</p></div>
-        </article>
-        <article class="w-[210px] sm:w-[230px] shrink-0 snap-start liquid-glass rounded-xl p-gutter-md flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-1">
-          <div class="aspect-[9/16] rounded-lg overflow-hidden border border-dark-outline-variant/40 bg-dark-surface-container-lowest cursor-pointer" data-lightbox-src="web/img/profile.jpg" data-lightbox-title="Profile &amp; ID Card">
-<img src="web/img/profile.jpg" alt="Toffee Profile and ID Card" loading="lazy" decoding="async" class="shot-img">
-          </div>
-          <div><h3 class="font-title text-title-md text-dark-on-surface">Profile &amp; ID Card</h3><p class="font-label text-label-sm text-dark-on-surface-variant">Profile &amp; Community</p></div>
-        </article>
-        <article class="w-[210px] sm:w-[230px] shrink-0 snap-start liquid-glass rounded-xl p-gutter-md flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-1">
-          <div class="aspect-[9/16] rounded-lg overflow-hidden border border-dark-outline-variant/40 bg-dark-surface-container-lowest cursor-pointer" data-lightbox-src="web/img/verified.jpg" data-lightbox-title="Blue Tick Verified">
-            <img src="web/img/verified.jpg" alt="Toffee Verified Profile" decoding="async" class="w-full h-full object-cover">
-          </div>
-          <div><h3 class="font-title text-title-md text-dark-on-surface">Blue Tick Verified</h3><p class="font-label text-label-sm text-dark-on-surface-variant">Profile &amp; Community</p></div>
-        </article>
-        <article class="w-[210px] sm:w-[230px] shrink-0 snap-start liquid-glass rounded-xl p-gutter-md flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-1">
-          <div class="aspect-[9/16] rounded-lg overflow-hidden border border-dark-outline-variant/40 bg-dark-surface-container-lowest cursor-pointer" data-lightbox-src="web/img/settings.jpg" data-lightbox-title="Settings Overview">
-            <img src="web/img/settings.jpg" alt="Toffee Settings and Audio Lab" decoding="async" class="w-full h-full object-cover">
-          </div>
-          <div><h3 class="font-title text-title-md text-dark-on-surface">Settings Overview</h3><p class="font-label text-label-sm text-dark-on-surface-variant">Settings &amp; Audio Lab</p></div>
-        </article>
-        <article class="w-[210px] sm:w-[230px] shrink-0 snap-start liquid-glass rounded-xl p-gutter-md flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-1">
-          <div class="aspect-[9/16] rounded-lg overflow-hidden border border-dark-outline-variant/40 bg-dark-surface-container-lowest cursor-pointer" data-lightbox-src="web/img/playback.jpg" data-lightbox-title="Advanced Playback">
-            <img src="web/img/playback.jpg" alt="Toffee Playback settings" decoding="async" class="w-full h-full object-cover">
-          </div>
-          <div><h3 class="font-title text-title-md text-dark-on-surface">Advanced Playback</h3><p class="font-label text-label-sm text-dark-on-surface-variant">Advanced Playback Features</p></div>
-        </article>
-        <article class="w-[210px] sm:w-[230px] shrink-0 snap-start liquid-glass rounded-xl p-gutter-md flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-1">
-          <div class="aspect-[9/16] rounded-lg overflow-hidden border border-dark-outline-variant/40 bg-dark-surface-container-lowest cursor-pointer" data-lightbox-src="web/img/offline.jpg" data-lightbox-title="App Behaviour &amp; Offline">
-            <img src="web/img/offline.jpg" alt="Toffee App Behaviour and Offline Mode" decoding="async" class="w-full h-full object-cover">
-          </div>
-          <div><h3 class="font-title text-title-md text-dark-on-surface">App Behaviour &amp; Offline</h3><p class="font-label text-label-sm text-dark-on-surface-variant">Settings &amp; Audio</p></div>
-        </article>
-        <article class="w-[210px] sm:w-[230px] shrink-0 snap-start liquid-glass rounded-xl p-gutter-md flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-1">
-          <div class="aspect-[9/16] rounded-lg overflow-hidden border border-dark-outline-variant/40 bg-dark-surface-container-lowest cursor-pointer" data-lightbox-src="web/img/icons.jpg" data-lightbox-title="Icon Packs &amp; Customise">
-<img src="web/img/icons.jpg" alt="Toffee Icon Packs and Customise" loading="lazy" decoding="async" class="shot-img">
-          </div>
-          <div><h3 class="font-title text-title-md text-dark-on-surface">Icon Packs &amp; Customise</h3><p class="font-label text-label-sm text-dark-on-surface-variant">App Customisation</p></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 5. BRAND STORY SECTION -->
-    <section id="story" class="max-w-6xl mx-auto px-gutter-lg py-section-sm border-t border-dark-outline-variant/30">
-      <div class="liquid-glass rounded-xl p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
-          <span class="font-label text-label-sm text-dark-primary uppercase tracking-wider" data-design-text-token="label-sm">Brand Story</span>
-          <h2 class="liquid-glass-title font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance" data-design-text-token="display-md">
-            More Than Music. It&#39;s Your Space.
-          </h2>
-          <p class="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
-            Toffee brings music, personalisation and your listening experience together in one place.
-          </p>
-          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
-            Designed natively for Android, Toffee pairs a calm, glassmorphic interface with deep acoustic control—giving you a personal music space that adapts to your mood, your library, and your style.
-          </p>
-        </div>
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-[260px] aspect-square rounded-xl overflow-hidden border border-dark-outline-variant/60 shadow-2xl animate-float-slow">
-            <img src="web/favicon.svg" alt="Official Toffee brand emblem" decoding="async" class="w-full h-full object-cover">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. ANDROID INSTALLATION GUIDE -->
-    <section id="install-guide" class="max-w-6xl mx-auto px-gutter-lg py-section-sm border-t border-dark-outline-variant/30">
-      <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
-        <span class="font-label text-label-sm text-dark-secondary uppercase tracking-wider" data-design-text-token="label-sm">Quick Setup</span>
-        <h2 class="liquid-glass-title font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance" data-design-text-token="display-md">
-          Install Toffee on Android.
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md mb-gutter-xl">
-        <article class="liquid-glass p-gutter-lg rounded-lg flex flex-col gap-gutter-sm">
-          <span class="font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">Step 1</span>
-          <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Download the latest Toffee APK.</h3>
-        </article>
-        <article class="liquid-glass p-gutter-lg rounded-lg flex flex-col gap-gutter-sm">
-          <span class="font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">Step 2</span>
-          <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Open the downloaded APK.</h3>
-        </article>
-        <article class="liquid-glass p-gutter-lg rounded-lg flex flex-col gap-gutter-sm">
-          <span class="font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">Step 3</span>
-          <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Allow installation from the requested source if Android asks.</h3>
-        </article>
-        <article class="liquid-glass p-gutter-lg rounded-lg flex flex-col gap-gutter-sm">
-          <span class="font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">Step 4</span>
-          <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Complete installation.</h3>
-        </article>
-        <article class="liquid-glass p-gutter-lg rounded-lg flex flex-col gap-gutter-sm">
-          <span class="font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">Step 5</span>
-          <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Open Toffee and enjoy.</h3>
-        </article>
-      </div>
-
-      <!-- Troubleshooting FAQ -->
-      <details data-component-id="accordion-single" data-component-type="accordion" data-component-variant="single" class="liquid-glass group rounded-lg p-gutter-lg">
-        <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-          <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Installation Troubleshooting FAQ</span>
-          <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-        </summary>
-        <div class="pt-gutter-md flex flex-col gap-gutter-sm font-body text-body-md text-dark-on-surface-variant">
-          <p><strong class="text-dark-on-surface">App not installed?</strong> Confirm your device runs Android 7.0 or higher and has at least 250 MB of free storage.</p>
-          <p><strong class="text-dark-on-surface">Blocked by Play Protect or Browser?</strong> Open Android Settings → Apps → Special app access → Install unknown apps, and allow your browser or file manager.</p>
-        </div>
-      </details>
-    </section>
-
-    <!-- 8. FAQ SECTION -->
-    <section id="faq" class="max-w-6xl mx-auto px-gutter-lg py-section-sm border-t border-dark-outline-variant/30">
-      <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
-        <span class="font-label text-label-sm text-dark-primary uppercase tracking-wider" data-design-text-token="label-sm">Support &amp; Answers</span>
-        <h2 class="liquid-glass-title font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance" data-design-text-token="display-md">
-          Frequently Asked Questions.
-        </h2>
-      </div>
-
-      <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-        <details name="toffee-faq" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">What is Toffee?</span>
-            <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-          </summary>
-          <div class="pt-gutter-md">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Toffee is a dedicated Android music streaming and personal audio app built around mood discovery, Audio Lab tuning, offline listening, and deep visual customisation.</p>
-          </div>
-        </details>
-
-        <details name="toffee-faq" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Is Toffee available for Android?</span>
-            <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-          </summary>
-          <div class="pt-gutter-md">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Yes. Toffee is built exclusively for Android devices running Android 7.0 or higher.</p>
-          </div>
-        </details>
-
-        <details name="toffee-faq" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">How do I download Toffee?</span>
-            <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-          </summary>
-          <div class="pt-gutter-md">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Scroll to the Download section on this page to get the latest verified Android APK directly from our live release manifest.</p>
-          </div>
-        </details>
-
-        <details name="toffee-faq" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">How do I install the APK?</span>
-            <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-          </summary>
-          <div class="pt-gutter-md">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Open the downloaded APK file on your Android phone, allow installation from the requested source if prompted, and follow the 5-step guide above.</p>
-          </div>
-        </details>
-
-        <details name="toffee-faq" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">How can I import my music?</span>
-            <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-          </summary>
-          <div class="pt-gutter-md">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Use the built-in Importing Music onboarding flow or open the Import Sheet inside your Library tab at any time.</p>
-          </div>
-        </details>
-
-        <details name="toffee-faq" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Does Toffee support offline mode?</span>
-            <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-          </summary>
-          <div class="pt-gutter-md">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Yes. Enable Offline Mode in Settings to listen to your saved and imported library without an internet connection.</p>
-          </div>
-        </details>
-
-        <details name="toffee-faq" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">How do I update Toffee?</span>
-            <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-          </summary>
-          <div class="pt-gutter-md">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Check the Download section on this website for the newest APK release, or follow in-app update notices (which can also be toggled in Settings).</p>
-          </div>
-        </details>
-
-        <details name="toffee-faq" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">How can I report a bug?</span>
-            <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-          </summary>
-          <div class="pt-gutter-md">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Open App Info Card or Dev &amp; Contributors inside your Toffee Profile to submit diagnostic notes and bug reports.</p>
-          </div>
-        </details>
-
-        <details name="toffee-faq" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">How do I request blue tick verification?</span>
-            <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-          </summary>
-          <div class="pt-gutter-md">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Navigate to Profile &amp; Community in the Toffee app and tap Blue Tick — Apply to submit your verification request for review.</p>
-          </div>
-        </details>
-
-        <details name="toffee-faq" class="group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg">
-          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
-            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">How do I contact the developer?</span>
-            <span class="material-symbols-outlined text-dark-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
-          </summary>
-          <div class="pt-gutter-md">
-            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Visit the Dev &amp; Contributors section inside the Toffee app or use the official Contact link in the footer below.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- 9. FOOTER -->
-  <footer class="relative z-10 border-t border-dark-outline-variant/40 bg-dark-surface-container-lowest/90 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-gutter-lg py-section-sm flex flex-col gap-gutter-xl">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
-        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm">
-            <img src="web/favicon.svg" alt="Toffee logo" class="w-8 h-8 rounded-full object-cover ring-2 ring-dark-primary/40">
-            <span class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">TOFFEE</span>
-          </div>
-          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose" data-design-text-token="body-md">
-            Your Music. Your Mood. Your Toffee. Built exclusively for Android.
-          </p>
-        </div>
-
-        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-gutter-lg">
-          <div class="flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-sm text-dark-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Product</span>
-            <a href="#download" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Download Toffee</a>
-            <a href="#features" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Features</a>
-            <a href="#showcase" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Screenshots</a>
-          </div>
-          <div class="flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-sm text-dark-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Legal</span>
-            <button type="button" data-open-modal="terms-modal" class="text-left font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Terms of Use</button>
-            <button type="button" data-open-modal="privacy-modal" class="text-left font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Privacy Policy</button>
-          </div>
-          <div class="flex flex-col gap-gutter-sm">
-            <span class="font-label text-label-sm text-dark-on-surface uppercase tracking-wider" data-design-text-token="label-sm">Support</span>
-            <button type="button" data-open-modal="contact-modal" class="text-left font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Contact</button>
-            <a href="#install-guide" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">Install Guide</a>
-            <a href="https://github.com/lakshyarj02/Toffee" target="_blank" rel="noopener" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface">GitHub &amp; Releases</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="pt-gutter-lg border-t border-dark-outline-variant/30 flex flex-wrap items-center justify-between gap-gutter-md">
-        <p class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">© 2026 Toffee. All rights reserved.</p>
-        <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Android Exclusive</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Lightbox Modal for Screenshots -->
-  <div id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview" class="fixed inset-0 z-50 bg-dark-scrim/90 backdrop-blur-xl flex items-center justify-center p-gutter-lg">
-    <div class="relative max-w-md w-full flex flex-col items-center gap-gutter-md">
-      <button id="close-lightbox" type="button" aria-label="Close preview" class="self-end inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant">
-        <span class="material-symbols-outlined" aria-hidden="true">close</span>
-      </button>
-      <img id="lightbox-img" src alt class="w-full max-h-[80vh] object-contain rounded-xl border border-dark-outline-variant/60">
-      <p id="lightbox-caption" class="font-title text-title-md text-dark-on-surface"></p>
-    </div>
-  </div>
-
-  <!-- Legal & Contact Modals -->
-  <div id="terms-modal" hidden role="dialog" aria-modal="true" aria-label="Terms of Use" class="fixed inset-0 z-50 bg-dark-scrim/80 backdrop-blur-md flex items-center justify-center p-gutter-lg">
-    <div class="max-w-lg w-full rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
-      <div class="flex items-center justify-between">
-        <h3 class="font-headline text-headline-md text-dark-on-surface">Terms of Use</h3>
-        <button type="button" data-close-modal class="w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center" aria-label="Close Terms of Use">
-          <span class="material-symbols-outlined" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <p class="font-body text-body-md text-dark-on-surface-variant">Toffee is provided for personal, non-commercial Android music listening. By installing the official APK, you agree to respect applicable copyright laws for imported local audio and follow community guidelines for profile verification.</p>
-    </div>
-  </div>
-
-  <div id="privacy-modal" hidden role="dialog" aria-modal="true" aria-label="Privacy Policy" class="fixed inset-0 z-50 bg-dark-scrim/80 backdrop-blur-md flex items-center justify-center p-gutter-lg">
-    <div class="max-w-lg w-full rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
-      <div class="flex items-center justify-between">
-        <h3 class="font-headline text-headline-md text-dark-on-surface">Privacy Policy</h3>
-        <button type="button" data-close-modal class="w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center" aria-label="Close Privacy Policy">
-          <span class="material-symbols-outlined" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <p class="font-body text-body-md text-dark-on-surface-variant">Toffee processes your local music library, mood tags, and Audio Lab preferences directly on your Android device. Security &amp; Privacy controls, Proxy options, and Offline Mode remain under your direct control inside Settings.</p>
-    </div>
-  </div>
-
-  <div id="contact-modal" hidden role="dialog" aria-modal="true" aria-label="Contact" class="fixed inset-0 z-50 bg-dark-scrim/80 backdrop-blur-md flex items-center justify-center p-gutter-lg">
-    <div class="max-w-lg w-full rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
-      <div class="flex items-center justify-between">
-        <h3 class="font-headline text-headline-md text-dark-on-surface">Contact</h3>
-        <button type="button" data-close-modal class="w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center" aria-label="Close Contact">
-          <span class="material-symbols-outlined" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <p class="font-body text-body-md text-dark-on-surface-variant">Official developer contact channels and contributor links are available inside the Toffee Android app under Profile → Dev &amp; Contributors.</p>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      // 1. Scroll Progress Bar & Smooth Scroll Parallax
-      var progressEl = document.getElementById('scroll-progress');
-      var heroParallaxEl = document.getElementById('hero-parallax-bg');
-      var heroPhoneWrap = document.getElementById('hero-phone-wrap');
-      window.addEventListener('scroll', function () {
-        var docH = document.documentElement.scrollHeight - window.innerHeight;
-        var ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
-        if (progressEl) progressEl.style.transform = 'scaleX(' + ratio + ')';
-        if (heroParallaxEl && window.scrollY < 800) {
-          heroParallaxEl.style.transform = 'translate3d(0, ' + (window.scrollY * 0.16).toFixed(1) + 'px, 0)';
-        }
-        if (heroPhoneWrap && window.scrollY < 800) {
-          heroPhoneWrap.style.transform = 'translate3d(0, ' + (window.scrollY * -0.06).toFixed(1) + 'px, 0)';
-        }
-      }, { passive: true });
-
-      // 2. All 60 Features in 7 Exact Groups
-      var FEATURE_GROUPS = [
-        {
-          id: 'onboarding',
-          label: 'Onboarding & Getting Started',
-          icon: 'rocket_launch',
-          items: [
-            { num: 1, name: 'Landing + Sign in', desc: 'Clean welcome entry and account sign-in flow.' },
-            { num: 2, name: 'Terms of Use', desc: 'Clear, accessible terms review during first launch.' },
-            { num: 3, name: 'Before that… Intro', desc: 'Guided introduction preparing your listening space.' },
-            { num: 4, name: 'Importing Music', desc: 'Bring your existing tracks into Toffee right away.' },
-            { num: 5, name: 'Create Your Profile', desc: 'Set up your personal listener identity in seconds.' },
-            { num: 6, name: 'Hello! Card', desc: 'Warm greeting card welcoming you into the app.' },
-            { num: 7, name: 'Disable Blur Warning', desc: 'Heads-up toggle for devices sensitive to blur effects.' },
-            { num: 8, name: 'Module Packs', desc: 'Modular capability packs tailored to how you listen.' },
-            { num: 9, name: 'Tutorial', desc: 'Interactive walkthrough of gestures and core screens.' },
-            { num: 10, name: 'Mood Tags Picker', desc: 'Pick moods that shape your initial recommendations.' }
-          ]
-        },
-        {
-          id: 'home',
-          label: 'Home & Navigation',
-          icon: 'home',
-          items: [
-            { num: 11, name: 'Home Feed', desc: 'Curated listening feed tailored to your habits.' },
-            { num: 12, name: 'Bottom Navigation', desc: 'Thumb-friendly navigation across core destinations.' },
-            { num: 13, name: 'Branding / Theme', desc: 'Cohesive Toffee visual identity across every surface.' },
-            { num: 14, name: 'Global Search', desc: 'Instant search across tracks, artists, and settings.' },
-            { num: 15, name: 'Moods & Moments', desc: 'Explore music grouped by vibe and time of day.' }
-          ]
-        },
-        {
-          id: 'library',
-          label: 'Library',
-          icon: 'library_music',
-          items: [
-            { num: 16, name: 'Library', desc: 'Your central collection of saved and imported music.' },
-            { num: 17, name: 'Library Filters', desc: 'Slice your library by type, mood, or recency.' },
-            { num: 18, name: 'Import Sheet', desc: 'Quick bottom sheet to import new audio anytime.' },
-            { num: 19, name: 'Library Empty State', desc: 'Helpful guidance when a collection is waiting for tracks.' }
-          ]
-        },
-        {
-          id: 'profile',
-          label: 'Profile & Community',
-          icon: 'person',
-          items: [
-            { num: 20, name: 'Profile Header', desc: 'Personal header showcasing your Toffee identity.' },
-            { num: 21, name: 'ID Card', desc: 'Shareable listener ID card with your style.' },
-            { num: 22, name: 'Inline Name Edit', desc: 'Edit your display name directly without leaving your profile.' },
-            { num: 23, name: 'Profile Picture', desc: 'Upload and update your personal avatar.' },
-            { num: 24, name: 'Listening Stats Card', desc: 'Visual summary of your listening activity.' },
-            { num: 25, name: 'App Info Card', desc: 'Build details, version status, and diagnostics.' },
-            { num: 26, name: 'Dev & Contributors', desc: 'Meet the people building and supporting Toffee.' },
-            { num: 27, name: 'Blue Tick — Apply', desc: 'Submit an application for verified listener status.' },
-            { num: 28, name: 'Blue Tick — Verified', desc: 'Verified badge displayed on approved profiles.' },
-            { num: 29, name: 'Review Requests', desc: 'Track and manage verification or community requests.' }
-          ]
-        },
-        {
-          id: 'settings',
-          label: 'Settings & Audio',
-          icon: 'tune',
-          items: [
-            { num: 30, name: 'Settings Search', desc: 'Jump straight to any preference without scrolling.' },
-            { num: 31, name: 'Audio Lab', desc: 'Dedicated acoustic tuning and sound shaping workspace.' },
-            { num: 32, name: 'Playback', desc: 'Fine-grained controls for how tracks play.' },
-            { num: 33, name: 'Now Playing', desc: 'Customise the look and controls of the player screen.' },
-            { num: 34, name: 'App Behaviour', desc: 'Configure startup, background, and system behaviour.' },
-            { num: 35, name: 'Customisation', desc: 'Personalise visuals, accents, and interface density.' },
-            { num: 36, name: 'Storage', desc: 'Inspect cache, offline tracks, and storage usage.' },
-            { num: 37, name: 'Security & Privacy', desc: 'Manage data permissions and privacy protections.' },
-            { num: 38, name: 'Integrations', desc: 'Connect Toffee with supported external services.' },
-            { num: 39, name: 'Larp Mode', desc: 'Playful optional mode inside Settings.' },
-            { num: 40, name: 'App Language', desc: 'Switch interface language to match your preference.' },
-            { num: 41, name: 'Disable App Update Notices', desc: 'Silence update prompts whenever you choose.' },
-            { num: 42, name: 'Offline Mode', desc: 'Restrict playback strictly to locally available audio.' },
-            { num: 43, name: 'Data Saver', desc: 'Reduce mobile data usage while streaming.' },
-            { num: 44, name: 'Proxy', desc: 'Route network traffic through your configured proxy.' }
-          ]
-        },
-        {
-          id: 'playback',
-          label: 'Advanced Playback Features',
-          icon: 'play_circle',
-          items: [
-            { num: 45, name: 'Albums From Liked Songs', desc: 'Surface albums automatically from tracks you love.' },
-            { num: 46, name: 'Keep Playing Even When Closed', desc: 'Background audio continues even if you swipe the app away.' },
-            { num: 47, name: 'Play Alongside Other Apps', desc: 'Allow Toffee audio to mix with other active apps.' },
-            { num: 48, name: 'Resume On Bluetooth Connection', desc: 'Automatically resume playback when headphones connect.' },
-            { num: 49, name: 'Pause Music When Media Is Muted', desc: 'Pause automatically instead of playing silently.' },
-            { num: 50, name: "Save Player's Last State", desc: 'Restore your exact queue and position on relaunch.' },
-            { num: 51, name: 'Keep Shuffle On', desc: 'Preserve shuffle state across new queues and sessions.' },
-            { num: 52, name: 'Skip Silence', desc: 'Trim quiet gaps between or within tracks seamlessly.' },
-            { num: 53, name: 'Up Next From', desc: 'Choose where your upcoming queue pulls tracks from.' },
-            { num: 54, name: "When a Song Won't Play", desc: 'Smart fallback handling when a track is unavailable.' }
-          ]
-        },
-        {
-          id: 'customisation',
-          label: 'App Customisation',
-          icon: 'palette',
-          items: [
-            { num: 55, name: 'App Icon Preview', desc: 'Preview launcher icon styles before applying them.' },
-            { num: 56, name: 'Icon Pack: Toffee', desc: 'Classic full-color Toffee Android launcher icon.' },
-            { num: 57, name: 'Icon Pack: Toffee Outline', desc: 'Minimalist line-art Toffee launcher icon.' },
-            { num: 58, name: 'Icon Pack: Toffee Jewel', desc: 'Faceted jewel-toned Toffee launcher icon.' },
-            { num: 59, name: 'Customize Button', desc: 'Tailor primary action buttons to your taste.' },
-            { num: 60, name: 'Status Bar Clock Style', desc: 'Match the status bar clock style to your aesthetic.' }
-          ]
-        }
-      ];
-
-      var activeGroupId = FEATURE_GROUPS[0].id;
-      var searchQuery = '';
-      var tabsEl = document.getElementById('feature-tabs');
-      var gridEl = document.getElementById('feature-grid');
-      var searchInput = document.getElementById('feature-search');
-
-      function renderFeatureTabs() {
-        if (!tabsEl) return;
-        tabsEl.innerHTML = '';
-        FEATURE_GROUPS.forEach(function (g) {
-          var isSelected = g.id === activeGroupId && !searchQuery;
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-          btn.className = isSelected
-            ? 'inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change'
-            : 'inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant/50 hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change';
-          btn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">' + g.icon + '</span><span>' + g.label + ' (' + g.items.length + ')</span>';
-          btn.addEventListener('click', function () {
-            activeGroupId = g.id;
-            searchQuery = '';
-            if (searchInput) searchInput.value = '';
-            renderFeatureTabs();
-            renderFeatureGrid();
-          });
-          tabsEl.appendChild(btn);
-        });
-      }
-
-      function renderFeatureGrid() {
-        if (!gridEl) return;
-        gridEl.innerHTML = '';
-        var list = [];
-        if (searchQuery) {
-          var q = searchQuery.toLowerCase();
-          FEATURE_GROUPS.forEach(function (g) {
-            g.items.forEach(function (item) {
-              if (item.name.toLowerCase().indexOf(q) !== -1 || item.desc.toLowerCase().indexOf(q) !== -1 || g.label.toLowerCase().indexOf(q) !== -1) {
-                list.push({ item: item, group: g.label });
-              }
-            });
-          });
-        } else {
-          var current = FEATURE_GROUPS.find(function (g) { return g.id === activeGroupId; }) || FEATURE_GROUPS[0];
-          current.items.forEach(function (item) {
-            list.push({ item: item, group: current.label });
-          });
-        }
-
-        if (list.length === 0) {
-          gridEl.innerHTML = '<p class="col-span-full font-body text-body-md text-dark-on-surface-variant py-gutter-lg">No matching features found.</p>';
-          return;
-        }
-
-        list.forEach(function (entry) {
-          var details = document.createElement('details');
-          details.className = 'group rounded-lg bg-dark-surface-container border border-dark-outline-variant/50 p-gutter-lg transition-colors duration-state-change hover:border-dark-primary/60';
-          details.innerHTML =
-            '<summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">' +
-              '<div class="flex items-center gap-gutter-md min-w-0">' +
-                '<span class="font-mono text-mono-sm text-dark-primary tabular-nums shrink-0">#' + String(entry.item.num).padStart(2, '0') + '</span>' +
-                '<span class="font-title text-title-md text-dark-on-surface">' + entry.item.name + '</span>' +
-              '</div>' +
-              '<span class="material-symbols-outlined text-dark-secondary transition-transform duration-state-change group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>' +
-            '</summary>' +
-            '<div class="pt-gutter-md flex flex-col gap-gutter-xs">' +
-              '<p class="font-body text-body-md text-dark-on-surface-variant">' + entry.item.desc + '</p>' +
-              '<span class="font-label text-label-sm text-dark-outline">' + entry.group + '</span>' +
-            '</div>';
-          gridEl.appendChild(details);
-        });
-      }
-
-      if (searchInput) {
-        searchInput.addEventListener('input', function (e) {
-          searchQuery = e.target.value.trim();
-          renderFeatureTabs();
-          renderFeatureGrid();
-        });
-      }
-
-      renderFeatureTabs();
-      renderFeatureGrid();
-
-      // 3. Dynamic version.json + GitHub Releases Integration
-      var loadingEl = document.getElementById('release-loading');
-      var errorEl = document.getElementById('release-error');
-      var contentEl = document.getElementById('release-content');
-      var retryBtn = document.getElementById('retry-release-btn');
-
-      function applyReleaseData(data, sourceLabel) {
-        if (loadingEl) loadingEl.hidden = true;
-        if (errorEl) errorEl.hidden = true;
-        if (contentEl) contentEl.hidden = false;
-
-        var badge = document.getElementById('release-source-badge');
-        if (badge && sourceLabel) badge.textContent = sourceLabel;
-
-        var verTitle = document.getElementById('release-version-title');
-        var metaVer = document.getElementById('meta-version');
-        var metaAndroid = document.getElementById('meta-android');
-        var metaSize = document.getElementById('meta-size');
-        var metaDate = document.getElementById('meta-date');
-        var statusPill = document.getElementById('release-status-pill');
-        var notesList = document.getElementById('release-notes-list');
-        var dlBtn = document.getElementById('download-apk-btn');
-        var dlLabel = document.getElementById('download-apk-label');
-        var historyEl = document.getElementById('release-history-container');
-
-        if (verTitle) verTitle.textContent = data.versionName ? ('Toffee v' + data.versionName) : 'Awaiting First Release';
-        if (metaVer) metaVer.textContent = data.versionName ? ('v' + data.versionName + (data.versionCode ? ' (' + data.versionCode + ')' : '')) : 'Not published';
-        if (metaAndroid) metaAndroid.textContent = data.minAndroidVersion || 'Android 7.0+';
-        if (metaSize) metaSize.textContent = data.apkSize || 'Auto-calculated on upload';
-        if (metaDate) metaDate.textContent = data.releaseDate || 'Pending';
-        if (statusPill) statusPill.textContent = data.updateStatus || 'pending_release';
-
-        if (notesList && Array.isArray(data.releaseNotes) && data.releaseNotes.length > 0) {
-          notesList.innerHTML = '';
-          data.releaseNotes.forEach(function (note) {
-            var li = document.createElement('li');
-            li.textContent = note;
-            notesList.appendChild(li);
-          });
-        }
-
-        if (dlBtn && dlLabel) {
-          if (data.apkDownloadUrl) {
-            dlBtn.href = data.apkDownloadUrl;
-            dlBtn.setAttribute('download', '');
-            dlBtn.removeAttribute('aria-disabled');
-            dlBtn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-105 active:scale-95';
-            dlLabel.textContent = 'Download APK' + (data.versionName ? ' (v' + data.versionName + ')' : '');
-          } else {
-            dlBtn.href = '#download';
-            dlBtn.setAttribute('aria-disabled', 'true');
-          }
-        }
-
-        if (historyEl && Array.isArray(data.releaseHistory) && data.releaseHistory.length > 0) {
-          historyEl.innerHTML = '';
-          data.releaseHistory.forEach(function (rel) {
-            var row = document.createElement('div');
-            row.className = 'p-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline-variant/40 flex flex-wrap items-center justify-between gap-gutter-sm';
-            row.innerHTML = '<span class="font-mono text-mono-sm text-dark-primary">v' + rel.versionName + '</span><span class="font-body text-label-sm text-dark-on-surface-variant">' + (rel.releaseDate || '') + '</span>';
-            historyEl.appendChild(row);
-          });
-        }
-      }
-
-      var GITHUB_REPO = 'lakshyarj02/Toffee';
-      var FALLBACK_APK = 'https://github.com/' + GITHUB_REPO + '/releases/latest/download/Toffee.apk';
-
-      function manifestNotes(manifest, versionName) {
-        if (!manifest) return [];
-        if (manifest.notesByVersion && versionName && Array.isArray(manifest.notesByVersion[versionName])) {
-          return manifest.notesByVersion[versionName];
-        }
-        return Array.isArray(manifest.releaseNotes) ? manifest.releaseNotes : [];
-      }
-
-      function fetchManifest() {
-        return fetch('version.json', { cache: 'no-store' })
-          .then(function (res) {
-            if (!res.ok) throw new Error('manifest unavailable');
-            return res.json();
-          });
-      }
-
-      function fetchRelease() {
-        if (loadingEl) loadingEl.hidden = false;
-        if (errorEl) errorEl.hidden = true;
-        if (contentEl) contentEl.hidden = true;
-
-        var manifestPromise = fetchManifest().catch(function () { return null; });
-        var githubPromise = fetch('https://api.github.com/repos/' + GITHUB_REPO + '/releases/latest', {
-          cache: 'no-store',
-          headers: { Accept: 'application/vnd.github+json' }
-        })
-          .then(function (res) {
-            if (!res.ok) throw new Error('github release unavailable');
-            return res.json();
-          })
-          .catch(function () { return null; });
-
-        Promise.all([githubPromise, manifestPromise]).then(function (results) {
-          var gh = results[0];
-          var manifest = results[1];
-          var history = manifest && Array.isArray(manifest.releaseHistory) ? manifest.releaseHistory : [];
-
-          if (gh && gh.tag_name) {
-            var version = String(gh.tag_name).replace(/^v/, '');
-            var apkAsset = (gh.assets || []).find(function (a) {
-              return a.name && a.name.toLowerCase().endsWith('.apk');
-            });
-            var apiNotes = gh.body ? gh.body.split('\n').map(function (line) {
-              return line.replace(/^[#*\-\s]+/, '').replace(/\*/g, '').trim();
-            }).filter(function (line) {
-              return line.length > 3 && !/signed Universal release APK/i.test(line);
-            }).slice(0, 6) : [];
-            applyReleaseData({
-              versionName: version,
-              releaseDate: gh.published_at ? gh.published_at.slice(0, 10) : null,
-              minAndroidVersion: manifest && manifest.minAndroidVersion ? manifest.minAndroidVersion : 'Android 7.0+',
-              apkSize: apkAsset && apkAsset.size ? (apkAsset.size / 1048576).toFixed(1) + ' MB' : null,
-              apkDownloadUrl: apkAsset ? apkAsset.browser_download_url : FALLBACK_APK,
-              releaseNotes: apiNotes.length ? apiNotes : manifestNotes(manifest, version),
-              releaseHistory: history,
-              updateStatus: 'latest'
-            }, 'GitHub Releases');
-            return;
-          }
-
-          if (manifest && manifest.versionName) {
-            applyReleaseData({
-              versionName: manifest.versionName,
-              releaseDate: manifest.releaseDate,
-              minAndroidVersion: manifest.minAndroidVersion || 'Android 7.0+',
-              apkSize: manifest.apkSize,
-              apkDownloadUrl: manifest.apkDownloadUrl || FALLBACK_APK,
-              releaseNotes: manifest.releaseNotes || [],
-              releaseHistory: history,
-              updateStatus: manifest.updateStatus || 'latest'
-            }, 'version.json');
-            return;
-          }
-
-          // no network and no manifest (for example a local file:// preview): the checked in card stays visible
-          if (window.location.protocol === 'file:') {
-            if (loadingEl) loadingEl.hidden = true;
-            if (contentEl) contentEl.hidden = false;
-            return;
-          }
-          if (loadingEl) loadingEl.hidden = true;
-          if (errorEl) errorEl.hidden = false;
-        });
-      }
-
-      if (retryBtn) retryBtn.addEventListener('click', fetchRelease);
-      fetchRelease();
-
-      // 4. Media Gallery from media-config.json
-      var DEFAULT_MEDIA = {
-        heroPhoneScreenshot: {
-          src: 'web/img/app-home.jpg',
-          alt: 'Toffee Home screen'
-        },
-        screenshots: [
-          { id: 'landing-signin', title: 'Landing & Sign In', category: 'Onboarding & Getting Started', src: 'web/img/landing.jpg' },
-          { id: 'profile-id-card', title: 'Profile & ID Card', category: 'Profile & Community', src: 'web/img/profile.jpg' },
-          { id: 'profile-verified', title: 'Blue Tick Verified', category: 'Profile & Community', src: 'web/img/verified.jpg' },
-          { id: 'settings-overview', title: 'Settings Overview', category: 'Settings & Audio', src: 'web/img/settings.jpg' },
-          { id: 'playback-controls', title: 'Advanced Playback', category: 'Advanced Playback Features', src: 'web/img/playback.jpg' },
-          { id: 'app-behaviour', title: 'App Behaviour & Offline', category: 'Settings & Audio', src: 'web/img/offline.jpg' },
-          { id: 'customise-icons', title: 'Icon Packs & Customise', category: 'App Customisation', src: 'web/img/icons.jpg' }
-        ]
-      };
-
-      function renderMedia(cfg) {
-        var heroSlot = document.getElementById('hero-phone-slot');
-        var heroImg = heroSlot ? heroSlot.querySelector('img') : null;
-        if (heroImg && cfg.heroPhoneScreenshot && cfg.heroPhoneScreenshot.src) {
-          heroImg.src = cfg.heroPhoneScreenshot.src;
-          heroImg.alt = cfg.heroPhoneScreenshot.alt || 'Toffee Android App';
-        }
-
-        if (cfg.announcement && cfg.announcement.enabled && cfg.announcement.text) {
-          var bar = document.getElementById('announcement-bar');
-          var txt = document.getElementById('announcement-text');
-          var lnk = document.getElementById('announcement-link');
-          if (bar && txt && lnk) {
-            txt.textContent = cfg.announcement.text;
-            if (cfg.announcement.link) lnk.href = cfg.announcement.link;
-            bar.hidden = false;
-          }
-        }
-      }
-
-      fetch('media-config.json', { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : DEFAULT_MEDIA; })
-        .then(renderMedia)
-        .catch(function () { renderMedia(DEFAULT_MEDIA); });
-
-      // 5. Smooth Card Hover & Interactive Polish
-      // All sections remain visible on initial load for full-page canvas and scroll reliability.
-
-      // 5. Lightbox & Legal Modals
-      var lightbox = document.getElementById('lightbox-modal');
-      var lightboxImg = document.getElementById('lightbox-img');
-      var lightboxCaption = document.getElementById('lightbox-caption');
-      var closeLightbox = document.getElementById('close-lightbox');
-
-      function openDialog(el) {
-        if (!el) return;
-        el.hidden = false;
-        document.body.classList.add('modal-open');
-      }
-
-      function closeDialog(el) {
-        if (!el) return;
-        el.hidden = true;
-        if (!document.querySelector('[role="dialog"]:not([hidden])')) {
-          document.body.classList.remove('modal-open');
-        }
-      }
-
-      document.addEventListener('click', function (e) {
-        var trigger = e.target.closest('[data-lightbox-src]');
-        if (trigger && lightbox && lightboxImg && lightboxCaption) {
-          lightboxImg.src = trigger.getAttribute('data-lightbox-src');
-          lightboxCaption.textContent = trigger.getAttribute('data-lightbox-title') || '';
-          openDialog(lightbox);
-        }
-        var openModalBtn = e.target.closest('[data-open-modal]');
-        if (openModalBtn) {
-          openDialog(document.getElementById(openModalBtn.getAttribute('data-open-modal')));
-        }
-        if (e.target.closest('[data-close-modal]')) {
-          closeDialog(e.target.closest('[role="dialog"]'));
-        }
-        // a click on the dimmed backdrop closes the dialog, a click inside its panel does not
-        if (e.target.matches('[role="dialog"]')) {
-          closeDialog(e.target);
-        }
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          closeDialog(lightbox);
-          document.querySelectorAll('[role="dialog"]:not([hidden])').forEach(closeDialog);
-        }
-      });
-
-      if (closeLightbox && lightbox) {
-        closeLightbox.addEventListener('click', function () { closeDialog(lightbox); });
-      }
-    })();
-  </script>
-
-
-</body></html>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#3a1808}
+.t{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#fff3df;background:linear-gradient(180deg,#a9511a 0%,#8f4316 10%,#45200d 20%,#9c4a18 32%,#5a280f 44%,#a24d19 56%,#4a210d 68%,#944617 80%,#3f1c0b 90%,#8a4015 100%);overflow:hidden;position:relative}
+.t *{box-sizing:border-box}
+a{color:#ffd89a;text-decoration:none}a:hover{color:#fff}
+.w{max-width:1140px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(52px,8vw,104px);line-height:.95;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(34px,5vw,60px);line-height:1;font-weight:800;text-align:center}
+p{font-size:18px;line-height:1.55;color:#fff0dc}
+.g{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -12px 24px rgba(255,255,255,.05),0 24px 60px rgba(0,0,0,.35)}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);animation:drift 14s ease-in-out infinite alternate}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:99px;font-weight:600;transition:transform .3s}
+.btn:hover{transform:translateY(-4px) scale(1.04)}
+.hot{background:#ffc573;color:#2a1208}.hot:hover{color:#2a1208}
+.disc{width:min(380px,76vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#24100a 0 3%,#ffd89a 4% 19%,transparent 20%),repeating-radial-gradient(circle,#140804 0 3px,#3b1a0d 4px 6px);animation:spin 8s linear infinite;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.eq{display:flex;align-items:flex-end;gap:4px;height:36px}
+.eq i{width:6px;height:100%;border-radius:4px;background:#ffc573;transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2n){animation-delay:-.5s}.eq i:nth-child(3n){animation-delay:-.2s}
+.row{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:center}
+.ph{width:272px;height:560px;border-radius:44px;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.tile{border-radius:18px;height:104px;padding:12px;display:flex;align-items:flex-end;font-weight:600;color:#24100a}
+.song{display:flex;gap:12px;align-items:center;font-size:14px}
+.song b{width:42px;height:42px;border-radius:12px;flex:none}
+.f{border-radius:36px;padding:32px;display:flex;flex-direction:column;gap:12px;transition:transform .4s}
+.f:hover{transform:translateY(-8px) rotate(-1deg)}
+.f h3{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.in{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(70px) scale(.94)}}
+@keyframes drift{to{transform:translate(90px,70px) scale(1.3)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shot{border-radius:38px;padding:8px}.shot:hover{transform:translateY(-10px);}.shot{transition:transform .4s}
+figure{margin:0;display:flex;flex-direction:column;gap:14px;align-items:center;max-width:266px;text-align:center;font-weight:600}
+.logo{font-family:Satisfy,cursive;color:#ffc573}
+@keyframes eq{from{transform:scaleY(.2)}}
+@keyframes float{50%{translate:0 -18px}}
+@media(prefers-reduced-motion:reduce){.t *{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="t">
+<div class="bar" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:5px;background:#ffd89a;transform-origin:left;transform:scaleX(0);z-index:9"></div>
+<div class="blob" style="width:520px;height:520px;background:#c4661f;top:-120px;right:-80px"></div>
+<div class="blob" style="width:420px;height:420px;background:#a82a52;top:640px;left:-140px"></div>
+<div class="blob" style="width:480px;height:480px;background:#8a4a12;top:1700px;right:-120px"></div>
+
+<div class="w" style="padding-top:24px">
+<nav class="g" style="display:flex;justify-content:space-between;align-items:center;gap:24px;border-radius:99px;padding:10px 10px 10px 24px">
+<span class="logo" style="font-size:30px;padding-right:4px">Toffee</span>
+<a class="btn hot" href="https://github.com/lakshyarj02/Toffee/releases/latest/download/Toffee.apk" download="Toffee.apk" style="min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap">Download Toffee</a>
+</nav>
+<header class="row" style="justify-content:space-between;padding:90px 0 110px">
+<div class="in" style="display:flex;flex-direction:column;gap:28px;max-width:600px;align-items:flex-start">
+<h1>Gaane jo dil pe chipak jaayein.</h1>
+<div class="g" style="border-radius:99px;padding:12px 24px;font-weight:800;font-size:20px;color:#ffc573">Bina ads, bina subscription</div>
+<p>Toffee pe apne favourite gaane suno, playlist banao aur har mood ka music ek tap mein paao.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px"><a class="btn g" href="#app">App dekho</a></div>
+</div>
+<div class="in"><div class="g shot" style="animation:float 6s ease-in-out infinite"><img src="./assets/7a99584c705759245c581a85fa88c70b.jpg" alt="Home: Quick picks aur naye gaane" style="display:block;width:300px;max-width:100%;border-radius:30px"></div></div>
+</header>
+
+<section id="app" style="padding:60px 0 100px">
+<h2 class="sc">App ke andar jhaanko</h2>
+<div class="row" style="margin-top:64px;align-items:flex-start">
+<div class="sc"><figure><div class="g shot"><img src="./assets/7a99584c705759245c581a85fa88c70b.jpg" alt="Home: Quick picks aur naye gaane" style="display:block;width:250px;max-width:100%;border-radius:30px"></div><figcaption>Home: Quick picks aur naye gaane</figcaption></figure></div>
+<div class="sc"><figure><div class="g shot"><img src="./assets/1ae81e30dc33f8febfaee8f4859b55c1.jpg" alt="Search: moods aur moments" style="display:block;width:250px;max-width:100%;border-radius:30px"></div><figcaption>Search: moods aur moments</figcaption></figure></div>
+<div class="sc"><figure><div class="g shot"><img src="./assets/184a51a730ed7803534b7f92111b87d2.jpg" alt="Library: apna music import karo" style="display:block;width:250px;max-width:100%;border-radius:30px"></div><figcaption>Library: apna music import karo</figcaption></figure></div>
+<div class="sc"><figure><div class="g shot"><img src="./assets/1a9874d7ca301fd8c8a0f1a91e984e2b.jpg" alt="Toffee Music Pass profile" style="display:block;width:250px;max-width:100%;border-radius:30px"></div><figcaption>Toffee Music Pass profile</figcaption></figure></div>
+<div class="sc"><figure><div class="g shot"><img src="./assets/a66b05f7de975fe5826ad00a8e968b16.jpg" alt="Top Listeners leaderboard" style="display:block;width:250px;max-width:100%;border-radius:30px"></div><figcaption>Top Listeners leaderboard</figcaption></figure></div>
+<div class="sc"><figure><div class="g shot"><img src="./assets/8a89967cbb4b1f882d327fa66da019e3.jpg" alt="Customize: icons aur background" style="display:block;width:250px;max-width:100%;border-radius:30px"></div><figcaption>Customize: icons aur background</figcaption></figure></div>
+<div class="sc"><figure><div class="g shot"><img src="./assets/26607e1ac606cff5f1e265303b808193.jpg" alt="AMOLED wallpapers" style="display:block;width:250px;max-width:100%;border-radius:30px"></div><figcaption>AMOLED wallpapers</figcaption></figure></div>
+</div>
+</section>
+<section style="padding:60px 0 100px">
+<h2 class="sc">Top 10 features</h2>
+<div class="grid" style="margin-top:56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+<div class="sc"><div class="f g" style="height:100%"><h3 style="font-size:24px">Audio aur Video switcher</h3><p>Kisi bhi gaane ko Audio Only ya Video mode mein kabhi bhi switch karo. Fast 250ms startup buffer.</p></div></div>
+<div class="sc"><div class="f g" style="height:100%"><h3 style="font-size:24px">Liquid Glass player</h3><p>Edge-to-edge album art, frosted glass controls aur tap karke khulne wala Live Synced Lyrics card.</p></div></div>
+<div class="sc"><div class="f g" style="height:100%"><h3 style="font-size:24px">Quality chun kar download</h3><p>Player se hi High (256 kbps), Medium (128), Low (64) ya Auto chuno aur offline suno.</p></div></div>
+<div class="sc"><div class="f g" style="height:100%"><h3 style="font-size:24px">Toffee Music Pass</h3><p>Ticket-style glass profile card: avatar, blue tick, privacy toggle, listening time aur live rank.</p></div></div>
+<div class="sc"><div class="f g" style="height:100%"><h3 style="font-size:24px">Apna @username</h3><p>Har user ka unique @username, jo Edit Profile se customize hota hai.</p></div></div>
+<div class="sc"><div class="f g" style="height:100%"><h3 style="font-size:24px">Global Top Listeners</h3><p>Live This Month aur All Time leaderboard, Top 3 podium aur aapki Standing.</p></div></div>
+<div class="sc"><div class="f g" style="height:100%"><h3 style="font-size:24px">AMOLED wallpapers</h3><p>Glacier Peak, Starry Ridge, Emerald Mist aur animated theme shaders.</p></div></div>
+<div class="sc"><div class="f g" style="height:100%"><h3 style="font-size:24px">Cloud sync</h3><p>Google ya Email sign-in zaroori hai. Playlists, profile aur stats apne aap sync.</p></div></div>
+<div class="sc"><div class="f g" style="height:100%"><h3 style="font-size:24px">Liked aur Downloaded</h3><p>Profile se hi ek tap mein kholo, live count ke saath.</p></div></div>
+<div class="sc"><div class="f g" style="height:100%"><h3 style="font-size:24px">Smart notification aur Blue Tick</h3><p>Pause karke minimize karo to notification se resume karo. Recents se hatane par playback band. Blue Tick ke liye app mein apply karo.</p></div></div>
+</div>
+</section>
+<section id="get" class="sc" style="padding:40px 0">
+<div class="g" style="border-radius:56px;padding:64px 24px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center">
+<h2>Naya update</h2>
+<div class="row" style="gap:16px"><div class="g" style="border-radius:24px;padding:22px 30px;min-width:220px"><div style="color:#f1d3b4">Release version</div><div style="font-size:26px;font-weight:800">v1.0.12</div></div><div class="g" style="border-radius:24px;padding:22px 30px;min-width:220px"><div style="color:#f1d3b4">Update size</div><div style="font-size:26px;font-weight:800">54.6 MB</div></div><div class="g" style="border-radius:24px;padding:22px 30px;min-width:220px"><div style="color:#f1d3b4">Platform</div><div style="font-size:26px;font-weight:800">Sirf Android</div></div></div>
+<a class="btn hot" href="https://github.com/lakshyarj02/Toffee/releases/latest/download/Toffee.apk" download="Toffee.apk">Download Toffee</a>
+<p>Toffee abhi sirf Android ke liye hai. Na ads, na subscription.</p>
+</div>
+</section>
+<footer style="padding:30px 0 40px;text-align:center;color:#f1d3b4"><div class="w" style="border-top:1px solid rgba(255,255,255,.15);padding-top:30px">© 2026 Toffee Music contributors. Toffee doesn’t host or distribute music. You’re responsible for what you play and download.<div style="margin-top:16px">Made for people who still own their music.</div></div></footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4200}}'>
+class Component extends DCLogic {
+componentDidMount() {
+if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+let n = 0;
+this.io = new IntersectionObserver(list => list.forEach(e => {
+const el = e.target;
+if (!e.isIntersecting) { el.seen = false; return; }
+if (el.seen) return;
+el.seen = true;
+const side = n++ % 2 ? 1 : -1;
+let from = {transform:'translateY(100px) scale(.85)'};
+if (el.querySelector('figure')) return;
+if (el.querySelector('.f')) from = {transform:`translateX(${side*140}px) rotate(${side*7}deg) scale(.9)`};
+else if (el.tagName === 'H2') from = {transform:'scale(1.5)', filter:'blur(16px)'};
+el.animate([{opacity:0, ...from},{opacity:1, transform:'none', filter:'none'}], {duration:1100, delay:side > 0 ? 120 : 0, fill:'backwards', easing:'cubic-bezier(.18,1.25,.35,1)'});
+}), {threshold:.12});
+this.onScroll = e => {
+const s = e.target === document ? document.documentElement : e.target;
+const bar = document.querySelector('.bar');
+if (bar) bar.style.transform = `scaleX(${s.scrollTop / Math.max(1, s.scrollHeight - s.clientHeight)})`;
+document.querySelectorAll('.blob').forEach((b, i) => b.style.translate = `0 ${s.scrollTop * (i % 2 ? -.18 : .25)}px`);
+document.querySelectorAll('figure').forEach(f => {
+const r = f.parentElement.getBoundingClientRect();
+const i = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .75)));
+const o = Math.min(1, Math.max(0, -r.top / r.height));
+f.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1), opacity .5s';
+f.style.transformOrigin = '50% 100%';
+f.style.transform = `perspective(1200px) translateY(${(1 - i) * 60}px) rotateX(${(1 - i) * 48}deg) scale(${.85 + .15 * i - .14 * o})`;
+f.style.opacity = Math.min(.25 + .75 * i, 1 - .65 * o);
+});
+};
+document.addEventListener('scroll', this.onScroll, true);
+this.t = setTimeout(() => document.querySelectorAll('.sc').forEach(el => this.io.observe(el)), 100);
+}
+componentWillUnmount() { clearTimeout(this.t); if (this.io) this.io.disconnect(); if (this.onScroll) document.removeEventListener('scroll', this.onScroll, true); }
+}
+</script>
+</body>
+</html>
